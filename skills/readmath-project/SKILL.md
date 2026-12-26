@@ -50,7 +50,7 @@ At most four questions, only what the code cannot answer: who it is for, its sta
 
 ## 5. Find the picture
 
-The subject of the pictures is what the project does. A project with its own interface or logo already has a visual language: take the colours from its code and let the real screen be the hero. A project without a face gets one from its mechanism: the route of a request, the shape of its data, the curve of its results. See "From facts to an idea" in `design.md`.
+If the owner has a style for all their repos (`tools/readme_style.py` in their profile repo), draw in that style. See `identity.md` in the readmath skill. The subject of the pictures is what the project does. A project with its own interface or logo already has a visual language: take the colours from its code and let the real screen be the hero. A project without a face gets one from its mechanism: the route of a request, the shape of its data, the curve of its results. See "From facts to an idea" in `design.md`.
 
 Typical set, use what earns its place:
 

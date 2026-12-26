@@ -61,6 +61,8 @@ Follow the `readmath` skill from "The idea in five lines" on. Two things are spe
 - The pictures carry facts about the person: a path through schools and jobs as a drawn timeline, results as marks on it, interests as the subject of the hero. A picture that only decorates gets one place at most.
 - Repeat the facts inside pictures in the alt text, so search engines and screen readers get them too.
 
+The look you choose here can carry all their repos. Offer that, and save it as `identity.md` in the readmath skill describes.
+
 Then `run.py check README.md --kind profile --login LOGIN`, `run.py preview`, and the last test: cover the name. Would a friend still know who this is? Is there a line that a visitor could have read elsewhere on the page?
 
 To publish, the repo must be public, named exactly like the account, with `README.md` in its root. Push only after the user has seen the preview and said yes.
