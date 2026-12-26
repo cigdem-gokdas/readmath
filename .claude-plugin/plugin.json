@@ -1,0 +1,10 @@
+{
+  "name": "readmath",
+  "version": "0.1.0",
+  "description": "Designs GitHub profile and project READMEs. Reads the account or the code, asks a few questions, then draws every picture with maths and code.",
+  "author": { "name": "Çiğdem Gökdaş", "url": "https://github.com/cigdem-gokdas" },
+  "homepage": "https://github.com/cigdem-gokdas/readmath",
+  "repository": "https://github.com/cigdem-gokdas/readmath",
+  "license": "MIT",
+  "keywords": ["readme", "github-profile", "svg", "generative-art", "documentation"]
+}

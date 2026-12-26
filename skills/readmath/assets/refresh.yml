@@ -1,0 +1,25 @@
+# Redraws the README pictures once a day. Copy to .github/workflows/readme-art.yml
+# Runs tools/readme_art.py with the readmath engine, pinned to one version.
+name: readme art
+on:
+  schedule: [{ cron: "17 4 * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone --quiet --depth 1 --branch v0.1.0 https://github.com/cigdem-gokdas/readmath "$RUNNER_TEMP/readmath"
+      - run: python3 tools/readme_art.py
+        env:
+          READMATH: ${{ runner.temp }}/readmath/skills/readmath/scripts
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          git add art
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Redraw README pictures"
+          git push

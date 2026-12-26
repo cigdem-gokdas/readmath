@@ -1,0 +1,12 @@
+{
+  "name": "readmath",
+  "description": "READMEs drawn with maths",
+  "owner": { "name": "Çiğdem Gökdaş" },
+  "plugins": [
+    {
+      "name": "readmath",
+      "source": "./",
+      "description": "Designs GitHub profile and project READMEs, drawn with maths and code."
+    }
+  ]
+}
