@@ -52,7 +52,7 @@ A README is not a CV. The CV lists everything so that nothing is missed. The pro
 - Skills are shown by what they were used for. A bare list of twenty tools says nothing.
 - One way to reach them, and what for.
 
-About 60 to 150 words of text on the page, pictures not counted. If it does not fit, choose harder.
+About 90 to 200 words on the page, words in pictures included. If it does not fit, choose harder.
 
 ## 4. Draw, check, hand over
 

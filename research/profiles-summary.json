@@ -1,0 +1,950 @@
+{
+ "date": "2026-12-26",
+ "seed": 20261226,
+ "url_check_date": "2026-12-26",
+ "groups": {
+  "curated": {
+   "n": 180,
+   "words": {
+    "median": 86.5,
+    "p25": 28,
+    "p75": 176,
+    "p90": 305
+   },
+   "names_self_top_pct": 56.1,
+   "role_line_top_pct": 56.7,
+   "who_i_am_top_pct": 71.7,
+   "current_work_pct": 52.8,
+   "repo_links": {
+    "median": 0.0,
+    "p25": 0,
+    "p75": 2,
+    "p90": 4
+   },
+   "any_repo_link_pct": 33.9,
+   "contact_link_pct": 75.6,
+   "tech_text_3plus_pct": 21.7,
+   "badge_icons": {
+    "median": 2.0,
+    "p25": 0,
+    "p75": 12,
+    "p90": 28
+   },
+   "badge_wall_8plus_pct": 31.1,
+   "card_readme_stats_pct": 30.6,
+   "card_streak_pct": 8.9,
+   "card_trophies_pct": 6.1,
+   "card_activity_graph_pct": 2.2,
+   "card_summary_or_metrics_pct": 3.3,
+   "card_typing_svg_pct": 2.8,
+   "card_snake_pct": 1.1,
+   "card_capsule_render_pct": 1.7,
+   "card_view_counter_pct": 27.2,
+   "uses_public_readme_stats_host_pct": 22.8,
+   "any_third_party_card_pct": 47.8,
+   "images": {
+    "median": 8.5,
+    "p25": 1,
+    "p75": 22,
+    "p90": 42
+   },
+   "ext_image_hosts": {
+    "median": 2.0,
+    "p25": 0,
+    "p75": 3,
+    "p90": 6
+   },
+   "images_missing_alt": {
+    "median": 1.0,
+    "p25": 0,
+    "p75": 7,
+    "p90": 17
+   },
+   "self_hosted_svg_pct": 28.3,
+   "dark_light_pct": 6.1,
+   "animated_image_pct": 34.4,
+   "details_summary_pct": 16.7,
+   "emoji_heading_pct": 52.8,
+   "greeting_opening_pct": 57.8,
+   "template_comment_left_pct": 10.6,
+   "template_visible_unfilled_pct": 0.6,
+   "no_visible_text_pct": 13.3,
+   "alt_missing_share_of_all_images_pct": 37.2,
+   "profiles_with_images_pct": 87.8,
+   "of_those_any_image_missing_alt_pct": 63.3,
+   "words_0_0_pct": 9.4,
+   "words_1_50_pct": 26.7,
+   "words_51_150_pct": 36.7,
+   "words_151_400_pct": 23.3,
+   "words_401_up_pct": 3.9,
+   "users_checked_to_reach_n": 182,
+   "share_of_checked_users_with_profile_readme_pct": 98.9,
+   "image_links": {
+    "checked": 319,
+    "conclusive": 319,
+    "broken_pct": 6.9,
+    "broken_pct_without_public_readme_stats_host": 3.9,
+    "third_party_conclusive": 245,
+    "third_party_broken_pct": 8.6,
+    "outcomes": {
+     "dns_error": 2,
+     "http_4xx": 8,
+     "http_5xx": 11,
+     "not_an_image": 1,
+     "ok": 297
+    }
+   },
+   "profiles_with_a_broken_image_pct_lower_bound": 20.4,
+   "profiles_with_a_broken_image_without_public_readme_stats_pct_lower_bound": 12.9
+  },
+  "highly_followed": {
+   "n": 155,
+   "words": {
+    "median": 82,
+    "p25": 28,
+    "p75": 237,
+    "p90": 398
+   },
+   "names_self_top_pct": 58.1,
+   "role_line_top_pct": 58.1,
+   "who_i_am_top_pct": 75.5,
+   "current_work_pct": 42.6,
+   "repo_links": {
+    "median": 0,
+    "p25": 0,
+    "p75": 3,
+    "p90": 11
+   },
+   "any_repo_link_pct": 39.4,
+   "contact_link_pct": 73.5,
+   "tech_text_3plus_pct": 23.9,
+   "badge_icons": {
+    "median": 0,
+    "p25": 0,
+    "p75": 5,
+    "p90": 22
+   },
+   "badge_wall_8plus_pct": 22.6,
+   "card_readme_stats_pct": 21.3,
+   "card_streak_pct": 5.8,
+   "card_trophies_pct": 1.3,
+   "card_activity_graph_pct": 2.6,
+   "card_summary_or_metrics_pct": 5.8,
+   "card_typing_svg_pct": 3.9,
+   "card_snake_pct": 2.6,
+   "card_capsule_render_pct": 3.2,
+   "card_view_counter_pct": 16.8,
+   "uses_public_readme_stats_host_pct": 12.3,
+   "any_third_party_card_pct": 36.1,
+   "images": {
+    "median": 2,
+    "p25": 0,
+    "p75": 13,
+    "p90": 27
+   },
+   "ext_image_hosts": {
+    "median": 1,
+    "p25": 0,
+    "p75": 2,
+    "p90": 4
+   },
+   "images_missing_alt": {
+    "median": 0,
+    "p25": 0,
+    "p75": 1,
+    "p90": 9
+   },
+   "self_hosted_svg_pct": 14.8,
+   "dark_light_pct": 10.3,
+   "animated_image_pct": 21.3,
+   "details_summary_pct": 7.7,
+   "emoji_heading_pct": 42.6,
+   "greeting_opening_pct": 51.6,
+   "template_comment_left_pct": 7.7,
+   "template_visible_unfilled_pct": 0.6,
+   "no_visible_text_pct": 10.3,
+   "alt_missing_share_of_all_images_pct": 28.3,
+   "profiles_with_images_pct": 70.3,
+   "of_those_any_image_missing_alt_pct": 56.0,
+   "words_0_0_pct": 6.5,
+   "words_1_50_pct": 31.6,
+   "words_51_150_pct": 27.1,
+   "words_151_400_pct": 25.8,
+   "words_401_up_pct": 9.0,
+   "users_checked_to_reach_n": 325,
+   "share_of_checked_users_with_profile_readme_pct": 47.7,
+   "image_links": {
+    "checked": 321,
+    "conclusive": 321,
+    "broken_pct": 4.7,
+    "broken_pct_without_public_readme_stats_host": 2.5,
+    "third_party_conclusive": 219,
+    "third_party_broken_pct": 5.5,
+    "outcomes": {
+     "http_4xx": 8,
+     "http_5xx": 7,
+     "ok": 306
+    }
+   },
+   "profiles_with_a_broken_image_pct_lower_bound": 13.9,
+   "profiles_with_a_broken_image_without_public_readme_stats_pct_lower_bound": 5.6
+  },
+  "ordinary": {
+   "n": 205,
+   "words": {
+    "median": 56,
+    "p25": 22,
+    "p75": 115,
+    "p90": 221
+   },
+   "names_self_top_pct": 63.9,
+   "role_line_top_pct": 52.2,
+   "who_i_am_top_pct": 76.6,
+   "current_work_pct": 48.8,
+   "repo_links": {
+    "median": 0,
+    "p25": 0,
+    "p75": 0,
+    "p90": 2
+   },
+   "any_repo_link_pct": 16.6,
+   "contact_link_pct": 66.8,
+   "tech_text_3plus_pct": 31.2,
+   "badge_icons": {
+    "median": 7,
+    "p25": 0,
+    "p75": 18,
+    "p90": 32
+   },
+   "badge_wall_8plus_pct": 48.8,
+   "card_readme_stats_pct": 35.1,
+   "card_streak_pct": 18.5,
+   "card_trophies_pct": 8.3,
+   "card_activity_graph_pct": 7.3,
+   "card_summary_or_metrics_pct": 5.4,
+   "card_typing_svg_pct": 17.6,
+   "card_snake_pct": 10.2,
+   "card_capsule_render_pct": 9.3,
+   "card_view_counter_pct": 27.8,
+   "uses_public_readme_stats_host_pct": 30.2,
+   "any_third_party_card_pct": 55.1,
+   "images": {
+    "median": 9,
+    "p25": 1,
+    "p75": 23,
+    "p90": 34
+   },
+   "ext_image_hosts": {
+    "median": 2,
+    "p25": 0,
+    "p75": 4,
+    "p90": 7
+   },
+   "images_missing_alt": {
+    "median": 0,
+    "p25": 0,
+    "p75": 4,
+    "p90": 9
+   },
+   "self_hosted_svg_pct": 13.7,
+   "dark_light_pct": 7.3,
+   "animated_image_pct": 35.6,
+   "details_summary_pct": 5.9,
+   "emoji_heading_pct": 58.5,
+   "greeting_opening_pct": 56.1,
+   "template_comment_left_pct": 13.7,
+   "template_visible_unfilled_pct": 1.0,
+   "no_visible_text_pct": 7.8,
+   "alt_missing_share_of_all_images_pct": 23.1,
+   "profiles_with_images_pct": 76.1,
+   "of_those_any_image_missing_alt_pct": 62.8,
+   "words_0_0_pct": 3.4,
+   "words_1_50_pct": 44.9,
+   "words_51_150_pct": 34.6,
+   "words_151_400_pct": 13.2,
+   "words_401_up_pct": 3.9,
+   "users_checked_to_reach_n": 525,
+   "share_of_checked_users_with_profile_readme_pct": 39.0,
+   "image_links": {
+    "checked": 344,
+    "conclusive": 344,
+    "broken_pct": 8.7,
+    "broken_pct_without_public_readme_stats_host": 4.0,
+    "third_party_conclusive": 277,
+    "third_party_broken_pct": 10.5,
+    "outcomes": {
+     "dns_error": 1,
+     "http_4xx": 12,
+     "http_5xx": 17,
+     "ok": 314
+    }
+   },
+   "profiles_with_a_broken_image_pct_lower_bound": 18.9,
+   "profiles_with_a_broken_image_without_public_readme_stats_pct_lower_bound": 7.1
+  }
+ },
+ "content": {
+  "curated": {
+   "n": 180,
+   "already_on_page_pct": {
+    "contribution_graph_or_snake": 3.9,
+    "stats_streak_trophy_cards": 38.3,
+    "language_share_card": 14.4,
+    "follower_or_star_count": 9.4,
+    "pinned_repo_repeated": 31.1,
+    "profile_link_repeated": 61.1,
+    "company_repeated": 16.1,
+    "location_repeated": 17.8,
+    "bio_repeated": 1.7
+   },
+   "not_on_page_pct": {
+    "own_words_intro": 63.9,
+    "role_and_employer": 31.7,
+    "what_i_do_there": 12.2,
+    "current_focus": 21.1,
+    "learning": 28.3,
+    "education": 13.9,
+    "experience": 21.7,
+    "work_outside_github": 6.7,
+    "story": 3.9,
+    "motivation": 14.4,
+    "interests": 13.9,
+    "results_awards": 7.8,
+    "talks_writing_teaching": 40.6,
+    "communities_volunteering": 15.6,
+    "collaboration": 11.7,
+    "ask_me_about": 12.2,
+    "wants_next": 7.8,
+    "spoken_languages": 0.0,
+    "life_outside_code": 23.9,
+    "values_quotes": 3.3,
+    "fun_facts": 8.9,
+    "tools_in_context": 12.2,
+    "support_sponsor": 5.0
+   },
+   "any_repeat_pct": 83.3,
+   "any_card_or_graph_pct": 42.2,
+   "only_repeat_no_personal_pct": 9.4,
+   "no_personal_content_pct": 18.3,
+   "personal_categories_median": 3.0,
+   "fewer_than_2_personal_beyond_intro_pct": 37.2,
+   "blocks": 2736,
+   "block_share_pct": {
+    "personal": 17.8,
+    "duplicate": 9.4,
+    "badges": 4.4,
+    "other": 68.4
+   }
+  },
+  "highly_followed": {
+   "n": 155,
+   "already_on_page_pct": {
+    "contribution_graph_or_snake": 6.5,
+    "stats_streak_trophy_cards": 26.5,
+    "language_share_card": 10.3,
+    "follower_or_star_count": 7.1,
+    "pinned_repo_repeated": 29.0,
+    "profile_link_repeated": 65.8,
+    "company_repeated": 16.1,
+    "location_repeated": 13.5,
+    "bio_repeated": 3.9
+   },
+   "not_on_page_pct": {
+    "own_words_intro": 66.5,
+    "role_and_employer": 24.5,
+    "what_i_do_there": 22.6,
+    "current_focus": 16.1,
+    "learning": 24.5,
+    "education": 9.7,
+    "experience": 16.1,
+    "work_outside_github": 7.7,
+    "story": 8.4,
+    "motivation": 10.3,
+    "interests": 12.9,
+    "results_awards": 9.0,
+    "talks_writing_teaching": 48.4,
+    "communities_volunteering": 15.5,
+    "collaboration": 11.6,
+    "ask_me_about": 6.5,
+    "wants_next": 5.8,
+    "spoken_languages": 0.0,
+    "life_outside_code": 18.1,
+    "values_quotes": 6.5,
+    "fun_facts": 3.9,
+    "tools_in_context": 5.8,
+    "support_sponsor": 6.5
+   },
+   "any_repeat_pct": 83.9,
+   "any_card_or_graph_pct": 31.6,
+   "only_repeat_no_personal_pct": 11.0,
+   "no_personal_content_pct": 18.7,
+   "personal_categories_median": 3,
+   "fewer_than_2_personal_beyond_intro_pct": 40.0,
+   "blocks": 2090,
+   "block_share_pct": {
+    "personal": 22.9,
+    "duplicate": 9.8,
+    "badges": 3.5,
+    "other": 63.7
+   }
+  },
+  "ordinary": {
+   "n": 205,
+   "already_on_page_pct": {
+    "contribution_graph_or_snake": 15.1,
+    "stats_streak_trophy_cards": 39.5,
+    "language_share_card": 27.8,
+    "follower_or_star_count": 4.9,
+    "pinned_repo_repeated": 7.8,
+    "profile_link_repeated": 30.2,
+    "company_repeated": 5.4,
+    "location_repeated": 5.4,
+    "bio_repeated": 2.0
+   },
+   "not_on_page_pct": {
+    "own_words_intro": 74.1,
+    "role_and_employer": 12.7,
+    "what_i_do_there": 22.0,
+    "current_focus": 21.0,
+    "learning": 44.9,
+    "education": 29.8,
+    "experience": 15.6,
+    "work_outside_github": 7.3,
+    "story": 2.4,
+    "motivation": 14.6,
+    "interests": 18.5,
+    "results_awards": 2.4,
+    "talks_writing_teaching": 12.7,
+    "communities_volunteering": 5.4,
+    "collaboration": 19.5,
+    "ask_me_about": 12.7,
+    "wants_next": 11.7,
+    "spoken_languages": 1.0,
+    "life_outside_code": 14.1,
+    "values_quotes": 3.9,
+    "fun_facts": 7.8,
+    "tools_in_context": 4.9,
+    "support_sponsor": 1.5
+   },
+   "any_repeat_pct": 62.9,
+   "any_card_or_graph_pct": 43.4,
+   "only_repeat_no_personal_pct": 7.8,
+   "no_personal_content_pct": 15.1,
+   "personal_categories_median": 3,
+   "fewer_than_2_personal_beyond_intro_pct": 38.0,
+   "blocks": 1976,
+   "block_share_pct": {
+    "personal": 25.2,
+    "duplicate": 12.0,
+    "badges": 11.3,
+    "other": 51.5
+   }
+  },
+  "all": {
+   "n": 540,
+   "already_on_page_pct": {
+    "contribution_graph_or_snake": 8.9,
+    "stats_streak_trophy_cards": 35.4,
+    "language_share_card": 18.3,
+    "follower_or_star_count": 7.0,
+    "pinned_repo_repeated": 21.7,
+    "profile_link_repeated": 50.7,
+    "company_repeated": 12.0,
+    "location_repeated": 11.9,
+    "bio_repeated": 2.4
+   },
+   "not_on_page_pct": {
+    "own_words_intro": 68.5,
+    "role_and_employer": 22.4,
+    "what_i_do_there": 18.9,
+    "current_focus": 19.6,
+    "learning": 33.5,
+    "education": 18.7,
+    "experience": 17.8,
+    "work_outside_github": 7.2,
+    "story": 4.6,
+    "motivation": 13.3,
+    "interests": 15.4,
+    "results_awards": 6.1,
+    "talks_writing_teaching": 32.2,
+    "communities_volunteering": 11.7,
+    "collaboration": 14.6,
+    "ask_me_about": 10.7,
+    "wants_next": 8.7,
+    "spoken_languages": 0.4,
+    "life_outside_code": 18.5,
+    "values_quotes": 4.4,
+    "fun_facts": 7.0,
+    "tools_in_context": 7.6,
+    "support_sponsor": 4.1
+   },
+   "any_repeat_pct": 75.7,
+   "any_card_or_graph_pct": 39.6,
+   "only_repeat_no_personal_pct": 9.3,
+   "no_personal_content_pct": 17.2,
+   "personal_categories_median": 3.0,
+   "fewer_than_2_personal_beyond_intro_pct": 38.3,
+   "blocks": 6802,
+   "block_share_pct": {
+    "personal": 21.5,
+    "duplicate": 10.3,
+    "badges": 6.1,
+    "other": 62.1
+   }
+  }
+ },
+ "cv_like": {
+  "curated": {
+   "n": 180,
+   "cv_like_pct": 0.6,
+   "dated_job_or_study_list_pct": 0.6,
+   "experience_or_education_heading_pct": 2.2,
+   "role_in_first_40_words_pct": 48.9,
+   "school_named_pct": 8.3,
+   "awards_or_numbers_pct": 7.8,
+   "says_current_work_or_learning_pct": 38.3,
+   "interests_pct": 13.9,
+   "hobbies_or_life_pct": 23.9,
+   "tools_pct": 56.7,
+   "contact_pct": 75.6,
+   "first_person_pct": 77.2
+  },
+  "highly_followed": {
+   "n": 155,
+   "cv_like_pct": 0.6,
+   "dated_job_or_study_list_pct": 0.6,
+   "experience_or_education_heading_pct": 3.2,
+   "role_in_first_40_words_pct": 45.2,
+   "school_named_pct": 4.5,
+   "awards_or_numbers_pct": 9.0,
+   "says_current_work_or_learning_pct": 34.2,
+   "interests_pct": 12.9,
+   "hobbies_or_life_pct": 18.1,
+   "tools_pct": 41.3,
+   "contact_pct": 73.5,
+   "first_person_pct": 78.1
+  },
+  "ordinary": {
+   "n": 205,
+   "cv_like_pct": 2.0,
+   "dated_job_or_study_list_pct": 2.0,
+   "experience_or_education_heading_pct": 3.4,
+   "role_in_first_40_words_pct": 49.3,
+   "school_named_pct": 9.8,
+   "awards_or_numbers_pct": 2.4,
+   "says_current_work_or_learning_pct": 49.8,
+   "interests_pct": 18.5,
+   "hobbies_or_life_pct": 14.1,
+   "tools_pct": 66.8,
+   "contact_pct": 66.8,
+   "first_person_pct": 79.5
+  },
+  "all": {
+   "n": 540,
+   "cv_like_pct": 1.1,
+   "dated_job_or_study_list_pct": 1.1,
+   "experience_or_education_heading_pct": 3.0,
+   "role_in_first_40_words_pct": 48.0,
+   "school_named_pct": 7.8,
+   "awards_or_numbers_pct": 6.1,
+   "says_current_work_or_learning_pct": 41.5,
+   "interests_pct": 15.4,
+   "hobbies_or_life_pct": 18.5,
+   "tools_pct": 56.1,
+   "contact_pct": 71.7,
+   "first_person_pct": 78.3
+  }
+ },
+ "good_personal": {
+  "curated": {
+   "n": 27,
+   "words_median": 155,
+   "words_p25": 100,
+   "words_p75": 305,
+   "categories": {
+    "intro": {
+     "present_pct": 92.6,
+     "median_position_0_top_1_end": 0.02
+    },
+    "role": {
+     "present_pct": 70.4,
+     "median_position_0_top_1_end": 0.12
+    },
+    "writing_talks_teaching": {
+     "present_pct": 70.4,
+     "median_position_0_top_1_end": 0.38
+    },
+    "experience": {
+     "present_pct": 55.6,
+     "median_position_0_top_1_end": 0.17
+    },
+    "learning": {
+     "present_pct": 48.1,
+     "median_position_0_top_1_end": 0.4
+    },
+    "communities": {
+     "present_pct": 48.1,
+     "median_position_0_top_1_end": 0.39
+    },
+    "current": {
+     "present_pct": 44.4,
+     "median_position_0_top_1_end": 0.2
+    },
+    "life": {
+     "present_pct": 37.0,
+     "median_position_0_top_1_end": 0.63
+    },
+    "motivation": {
+     "present_pct": 37.0,
+     "median_position_0_top_1_end": 0.28
+    },
+    "what_i_do": {
+     "present_pct": 29.6,
+     "median_position_0_top_1_end": 0.38
+    },
+    "collaboration": {
+     "present_pct": 25.9,
+     "median_position_0_top_1_end": 0.47
+    },
+    "education": {
+     "present_pct": 14.8,
+     "median_position_0_top_1_end": 0.07
+    },
+    "interests": {
+     "present_pct": 11.1,
+     "median_position_0_top_1_end": 0.57
+    }
+   }
+  },
+  "highly_followed": {
+   "n": 34,
+   "words_median": 219.5,
+   "words_p25": 105,
+   "words_p75": 391,
+   "categories": {
+    "intro": {
+     "present_pct": 91.2,
+     "median_position_0_top_1_end": 0.01
+    },
+    "writing_talks_teaching": {
+     "present_pct": 73.5,
+     "median_position_0_top_1_end": 0.37
+    },
+    "what_i_do": {
+     "present_pct": 58.8,
+     "median_position_0_top_1_end": 0.23
+    },
+    "learning": {
+     "present_pct": 47.1,
+     "median_position_0_top_1_end": 0.45
+    },
+    "experience": {
+     "present_pct": 47.1,
+     "median_position_0_top_1_end": 0.21
+    },
+    "role": {
+     "present_pct": 41.2,
+     "median_position_0_top_1_end": 0.12
+    },
+    "communities": {
+     "present_pct": 38.2,
+     "median_position_0_top_1_end": 0.64
+    },
+    "life": {
+     "present_pct": 32.4,
+     "median_position_0_top_1_end": 0.56
+    },
+    "motivation": {
+     "present_pct": 32.4,
+     "median_position_0_top_1_end": 0.26
+    },
+    "current": {
+     "present_pct": 29.4,
+     "median_position_0_top_1_end": 0.28
+    },
+    "education": {
+     "present_pct": 26.5,
+     "median_position_0_top_1_end": 0.5
+    },
+    "interests": {
+     "present_pct": 20.6,
+     "median_position_0_top_1_end": 0.08
+    },
+    "collaboration": {
+     "present_pct": 14.7,
+     "median_position_0_top_1_end": 0.49
+    }
+   }
+  },
+  "ordinary": {
+   "n": 38,
+   "words_median": 110.0,
+   "words_p25": 71,
+   "words_p75": 211,
+   "categories": {
+    "intro": {
+     "present_pct": 86.8,
+     "median_position_0_top_1_end": 0.02
+    },
+    "learning": {
+     "present_pct": 76.3,
+     "median_position_0_top_1_end": 0.28
+    },
+    "what_i_do": {
+     "present_pct": 55.3,
+     "median_position_0_top_1_end": 0.18
+    },
+    "education": {
+     "present_pct": 55.3,
+     "median_position_0_top_1_end": 0.1
+    },
+    "interests": {
+     "present_pct": 47.4,
+     "median_position_0_top_1_end": 0.23
+    },
+    "current": {
+     "present_pct": 39.5,
+     "median_position_0_top_1_end": 0.18
+    },
+    "role": {
+     "present_pct": 36.8,
+     "median_position_0_top_1_end": 0.06
+    },
+    "collaboration": {
+     "present_pct": 36.8,
+     "median_position_0_top_1_end": 0.51
+    },
+    "experience": {
+     "present_pct": 34.2,
+     "median_position_0_top_1_end": 0.25
+    },
+    "motivation": {
+     "present_pct": 26.3,
+     "median_position_0_top_1_end": 0.22
+    },
+    "life": {
+     "present_pct": 23.7,
+     "median_position_0_top_1_end": 0.6
+    },
+    "writing_talks_teaching": {
+     "present_pct": 15.8,
+     "median_position_0_top_1_end": 0.84
+    },
+    "communities": {
+     "present_pct": 10.5,
+     "median_position_0_top_1_end": 0.48
+    }
+   }
+  },
+  "all": {
+   "n": 99,
+   "words_median": 153,
+   "words_p25": 89,
+   "words_p75": 305,
+   "categories": {
+    "intro": {
+     "present_pct": 89.9,
+     "median_position_0_top_1_end": 0.02
+    },
+    "learning": {
+     "present_pct": 58.6,
+     "median_position_0_top_1_end": 0.38
+    },
+    "writing_talks_teaching": {
+     "present_pct": 50.5,
+     "median_position_0_top_1_end": 0.45
+    },
+    "what_i_do": {
+     "present_pct": 49.5,
+     "median_position_0_top_1_end": 0.23
+    },
+    "role": {
+     "present_pct": 47.5,
+     "median_position_0_top_1_end": 0.08
+    },
+    "experience": {
+     "present_pct": 44.4,
+     "median_position_0_top_1_end": 0.2
+    },
+    "current": {
+     "present_pct": 37.4,
+     "median_position_0_top_1_end": 0.21
+    },
+    "education": {
+     "present_pct": 34.3,
+     "median_position_0_top_1_end": 0.14
+    },
+    "motivation": {
+     "present_pct": 31.3,
+     "median_position_0_top_1_end": 0.22
+    },
+    "communities": {
+     "present_pct": 30.3,
+     "median_position_0_top_1_end": 0.41
+    },
+    "life": {
+     "present_pct": 30.3,
+     "median_position_0_top_1_end": 0.6
+    },
+    "interests": {
+     "present_pct": 28.3,
+     "median_position_0_top_1_end": 0.27
+    },
+    "collaboration": {
+     "present_pct": 26.3,
+     "median_position_0_top_1_end": 0.49
+    }
+   }
+  }
+ },
+ "profile_fields_filled_pct": {
+  "bio": 78.0,
+  "company": 51.3,
+  "location": 75.6,
+  "websiteUrl": 64.4,
+  "social_accounts": 66.1,
+  "pinned_items": 76.3
+ },
+ "all": {
+  "n": 540,
+  "words": {
+   "median": 68.5,
+   "p25": 27,
+   "p75": 155,
+   "p90": 321
+  },
+  "names_self_top_pct": 59.6,
+  "role_line_top_pct": 55.4,
+  "who_i_am_top_pct": 74.6,
+  "current_work_pct": 48.3,
+  "repo_links": {
+   "median": 0.0,
+   "p25": 0,
+   "p75": 1,
+   "p90": 5
+  },
+  "any_repo_link_pct": 28.9,
+  "contact_link_pct": 71.7,
+  "tech_text_3plus_pct": 25.9,
+  "badge_icons": {
+   "median": 1.0,
+   "p25": 0,
+   "p75": 14,
+   "p90": 28
+  },
+  "badge_wall_8plus_pct": 35.4,
+  "card_readme_stats_pct": 29.6,
+  "card_streak_pct": 11.7,
+  "card_trophies_pct": 5.6,
+  "card_activity_graph_pct": 4.3,
+  "card_summary_or_metrics_pct": 4.8,
+  "card_typing_svg_pct": 8.7,
+  "card_snake_pct": 5.0,
+  "card_capsule_render_pct": 5.0,
+  "card_view_counter_pct": 24.4,
+  "uses_public_readme_stats_host_pct": 22.6,
+  "any_third_party_card_pct": 47.2,
+  "images": {
+   "median": 6.0,
+   "p25": 1,
+   "p75": 21,
+   "p90": 34
+  },
+  "ext_image_hosts": {
+   "median": 1.0,
+   "p25": 0,
+   "p75": 3,
+   "p90": 6
+  },
+  "images_missing_alt": {
+   "median": 0.0,
+   "p25": 0,
+   "p75": 4,
+   "p90": 12
+  },
+  "self_hosted_svg_pct": 18.9,
+  "dark_light_pct": 7.8,
+  "animated_image_pct": 31.1,
+  "details_summary_pct": 10.0,
+  "emoji_heading_pct": 52.0,
+  "greeting_opening_pct": 55.4,
+  "template_comment_left_pct": 10.9,
+  "template_visible_unfilled_pct": 0.7,
+  "no_visible_text_pct": 10.4,
+  "alt_missing_share_of_all_images_pct": 30.5,
+  "profiles_with_images_pct": 78.3,
+  "of_those_any_image_missing_alt_pct": 61.2,
+  "words_0_0_pct": 6.3,
+  "words_1_50_pct": 35.0,
+  "words_51_150_pct": 33.1,
+  "words_151_400_pct": 20.2,
+  "words_401_up_pct": 5.4,
+  "image_links": {
+   "checked": 888,
+   "conclusive": 888,
+   "broken_pct": 7.2,
+   "broken_pct_without_public_readme_stats_host": 3.5,
+   "third_party_conclusive": 671,
+   "third_party_broken_pct": 8.8,
+   "outcomes": {
+    "dns_error": 3,
+    "http_4xx": 25,
+    "http_5xx": 35,
+    "not_an_image": 1,
+    "ok": 824
+   }
+  }
+ },
+ "broken_by_host": {
+  "img.shields.io": {
+   "checked": 409,
+   "broken": 0,
+   "broken_pct": 0.0
+  },
+  "raw.githubusercontent.com": {
+   "checked": 176,
+   "broken": 3,
+   "broken_pct": 1.7
+  },
+  "github-readme-stats.vercel.app": {
+   "checked": 34,
+   "broken": 34,
+   "broken_pct": 100.0
+  },
+  "github.com": {
+   "checked": 27,
+   "broken": 2,
+   "broken_pct": 7.4
+  },
+  "skillicons.dev": {
+   "checked": 25,
+   "broken": 0,
+   "broken_pct": 0.0
+  },
+  "www.vectorlogo.zone": {
+   "checked": 23,
+   "broken": 0,
+   "broken_pct": 0.0
+  },
+  "cdn.jsdelivr.net": {
+   "checked": 16,
+   "broken": 0,
+   "broken_pct": 0.0
+  },
+  "avatars.githubusercontent.com": {
+   "checked": 9,
+   "broken": 0,
+   "broken_pct": 0.0
+  },
+  "img.icons8.com": {
+   "checked": 9,
+   "broken": 0,
+   "broken_pct": 0.0
+  },
+  "github-profile-summary-cards.vercel.app": {
+   "checked": 8,
+   "broken": 0,
+   "broken_pct": 0.0
+  }
+ }
+}
