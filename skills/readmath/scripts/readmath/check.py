@@ -183,6 +183,18 @@ def exact(path, root):
     return True
 
 
+def other_case(path, root):
+    """True if the path exists when letter case is ignored (Linux tells them apart, macOS and Windows do not)."""
+    try: parts = path.relative_to(root).parts
+    except ValueError: return False
+    at = root
+    for part in parts:
+        if part == "..": at = at.parent; continue
+        at = next((c for c in at.iterdir() if c.name.lower() == part.lower()), None) if at.is_dir() else None
+        if at is None: return False
+    return True
+
+
 def svg_problems(path):
     """[(level, message, why, fix)] for an SVG shown in a README."""
     out, size = [], path.stat().st_size
@@ -245,7 +257,7 @@ class Checker:
                 self.add("error", ln, f"image uses a /blob/ page: {url}", "That address returns a web page, not a picture.", "Use a relative path, or add ?raw=true.")
             p = self.local(url)
             if p is None: continue
-            if not p.exists(): self.add("error", ln, f"{what} to a file that does not exist: {url}", "It shows as broken on GitHub.", "Fix the path or add the file.")
+            if not p.exists() and not other_case(p, self.root): self.add("error", ln, f"{what} to a file that does not exist: {url}", "It shows as broken on GitHub.", "Fix the path or add the file.")
             elif not exact(p, self.root): self.add("error", ln, f"{what} differs in letter case from the file: {url}", "GitHub is case sensitive, so this breaks there.", "Match the file name exactly.")
             elif "#" in url and p.suffix.lower() == ".md" and p.is_file():
                 a = unquote(url.split("#", 1)[1])
