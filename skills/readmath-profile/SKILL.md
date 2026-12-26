@@ -33,7 +33,7 @@ About the person:
 - What do you do, and what pulled you to it? If they changed direction, why?
 - What are you working on or learning now, and what do you want next?
 - What have you done that GitHub does not show?
-- What are you like away from code? What do you love, collect, play, read, make?
+- Which tools have you really used, and for what?
 - What should people write to you about, and where?
 
 About taste, always one question unless they already told you: show two or three directions that fit them, each with a subject, a palette and a mood in one line. `run.py palette HEX HEX --fonts P` prints swatches you can show. Ask also what they cannot stand.
@@ -49,16 +49,18 @@ A README is not a CV. The CV lists everything so that nothing is missed. The pro
 - One line that says what they do, in the first person, concrete.
 - Then three to five blocks from the menu in the requirements file, the ones where this person has something real to say. A block with one weak fact is dropped, not padded.
 - **No project introductions.** Not as cards, not as a list, not as one paragraph per project. What a project is, does and looks like belongs in that project's own README. Offer to write that one with `readmath-project`. In the profile say what kind of things they make ("I build voice tools for Turkish"), not which repos. A prize or a job is one line about the person, without a description of the product.
-- Skills are shown by what they were used for. A bare list of twenty tools says nothing.
+- **The tech stack is always there**, drawn as one card in the person's style, in four to six groups by job (languages, mobile, web, AI, data, tools). Only what they really used. No badge wall, no skill bars.
+- **Words live inside the pictures.** No ordinary paragraphs between or under them. Contact links are small drawn buttons.
+- Hobbies: one small line at most, or nothing. They are never the subject of a picture here.
 - One way to reach them, and what for.
 
-About 90 to 200 words on the page, words in pictures included. If it does not fit, choose harder.
+About 90 to 200 words on the page, words in pictures included, the stack not counted. If it does not fit, choose harder.
 
 ## 4. Draw, check, hand over
 
 Follow the `readmath` skill from "The idea in five lines" on. Two things are special here:
 
-- The pictures carry facts about the person: a path through schools and jobs as a drawn timeline, results as marks on it, interests as the subject of the hero. A picture that only decorates gets one place at most.
+- The pictures carry facts about the person: a path through schools and jobs as a drawn timeline, results as marks on it, the stack as a grouped card. The hero's subject comes from their name, their work or their field. A picture that only decorates gets one place at most.
 - Repeat the facts inside pictures in the alt text, so search engines and screen readers get them too.
 
 The look you choose here can carry all their repos. Offer that, and save it as `identity.md` in the readmath skill describes.

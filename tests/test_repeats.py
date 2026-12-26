@@ -22,5 +22,9 @@ class Repeats(unittest.TestCase):
     def test_person(self):
         self.assertTrue(any("little about the person" in m for m in run("# Ada\n\nPython, Go")))
         self.assertFalse(any("little about the person" in m for m in run("I build looms. I studied at a university, moved from weaving, and I am learning Rust because I love patterns.")))
+    def test_tech_stack_is_required(self):
+        self.assertTrue(any("no tech stack" in m for m in run("I build looms.")))
+        self.assertFalse(any("no tech stack" in m for m in run("![Tech stack. Languages: Python, C++. Mobile: React Native.](https://x.dev/a.svg)")))
+        self.assertFalse(any("no tech stack" in m for m in run("# tool", kind="project")))
     def test_project(self):
         self.assertTrue(any("repeats the page" in m for m in run("![stars](https://img.shields.io/github/stars/a/b)", kind="project")))

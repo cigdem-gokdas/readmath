@@ -15,7 +15,7 @@ A profile README is not a CV and not a dashboard. It is the person, in their wor
 | Pinned repositories | Nothing about the projects. What kind of things they make, in one sentence |
 | Contribution calendar, activity, streaks | Nothing |
 | Stars, followers, achievements | Nothing |
-| Language on repos, repo list | What they use a tool for, in a sentence |
+| Language on repos, repo list | The tech stack, grouped by what it is for: a repo's language bar does not show frameworks, databases or AI tools |
 | Company | What they actually do there |
 | Location and local time | Only when it matters: remote, relocating, where they meet people |
 | Website and social links | One pointer with a reason ("I write about X there"), not the same icon row |
@@ -51,12 +51,13 @@ One line per fact, about the person. If a line needs a second sentence to explai
 | 2 | What you actually do (role, and what that means day to day) | 2-3 lines |
 | 3 | Now: what you are building, studying or looking into | 1-3 items |
 | 4 | One proof or story block: work off GitHub, experience in a sentence or a short drawn timeline, writing and talks, or a result | 3-6 lines or one visual |
-| 5 | The human part: an interest or life outside code | 1-2 lines |
+| 5 | **Tech stack, always**: 4 to 6 groups by job, drawn in the person's style | one visual, about 15-32 names |
 | 6 | What they want from you, and one way to reach them | 1-2 lines |
+| - | Optional: life outside code | one short line, never a picture of its own |
 
-Total about 90-200 visible words, first person, one visual idea. **[J]** from **[M]**: good personal READMEs have a median of 153 words (middle half 89-305), open with the intro, then role and what they do, then current focus or learning, then evidence, with life and collaboration near the end.
+Total about 90-200 visible words without the stack, first person, one visual idea. **[J]** from **[M]**: good personal READMEs have a median of 153 words (middle half 89-305), open with the intro, then role and what they do, then current focus or learning, then evidence, with life and collaboration near the end.
 
-Blocks 1, 2 or 3, and 6 are the floor. Skip any block that has no true content. Never fill a block to complete the shape.
+Blocks 1, 2 or 3, 5 and 6 are the floor. Skip any block that has no true content. Never fill a block to complete the shape.
 
 ## MUST
 
@@ -64,8 +65,11 @@ Blocks 1, 2 or 3, and 6 are the floor. Skip any block that has no true content. 
 |---|---|
 | The README carries information about the person that the profile page does not show. | **[J]**; 17.2% have none found **[M]** |
 | Nothing on the page is repeated, except under the two exceptions. | **[J]**; 75.7% repeat something **[M]** |
-| Who and what, in the first lines, as real text. | **[J]**; 68.5% introduce themselves in words **[M]** |
+| Who and what, first on the page: in the hero, repeated in its alt text. | **[J]**; 68.5% introduce themselves in words **[M]** |
 | Every claim comes from the person or from a source they control, and they confirm it. No invented numbers, employers, titles or praise. | **[J]** |
+| The tech stack is there. Visitors who hire or team up look for it, and 56.1% show their tools. Only things the person really used: from their CV, their answers or their repos. | **[M]**, **[J]** |
+| No loose paragraphs under the pictures. In a drawn profile the words live inside the drawings, and the alt text repeats them. Plain Markdown only where something must be clicked or copied. | **[J]** |
+| Hobbies get one small line at most. No hero, no section, no row of pictures. GitHub is where people come for the work. | **[J]** |
 | Show the draft and get a yes before publishing. | **[J]** |
 | Meaningful images have alt text with the same information; decorative ones `alt=""`. | **[D]** [GitHub blog](https://github.blog/developer-skills/github/5-tips-for-making-your-github-profile-page-accessible/) |
 | Readable in light and dark. | **[D]** [quickstart](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github) |
@@ -97,8 +101,8 @@ Pick 3 to 6. "Share" is how often it appears in all 540 / in the 99 good persona
 | 9 | Interests or research questions | 15.4 / 28.3 | They are particular to this person | A drawn map of linked topics, or a list | Answer | "What could you talk about for an hour?" |
 | 10 | Looking for, open to | 8.7 / - | True today | One line near the end | Answer | "What should a reader offer or ask you?" |
 | 11 | How I work, ask me about | 14.6 / 26.3 | They collaborate | Two lines | Answer | "How do you like to be approached?" |
-| 12 | Life outside code | 18.5 / 30.3 | They want it | One line or a small drawing | Answer only | "What do you do when you are not at a screen, if you want it shown?" |
-| 13 | Tools in use | 7.6 / - | Said with purpose | A sentence or a 2-column table | Answer, repos | "What do you use for what?" |
+| 12 | Life outside code | 18.5 / 30.3 | They want it, and there is room | One small line | Answer only | "What do you do when you are not at a screen, if you want it shown?" |
+| 13 | Tech stack | 56.1 / - | Always | A drawn card, grouped by job | CV, answer, repos | "What do you use for what?" |
 | 14 | Results and awards | 6.1 / - | Checkable | One line each | Answer, linked page | "Any result you can link to?" |
 | 15 | Communities, volunteering | 11.7 / 30.3 | They have a role there | One line each | Answer, organisations | "Where do you give time?" |
 | 16 | Why, values, fun fact | 13.3, 4.4, 7.0 / 31.3, -, - | It is theirs, not a stock quote | One line | Answer only | "Why this work?" |
@@ -116,7 +120,7 @@ Sources for facts: the person's answers first, then their own website, CV or por
 | Follower, star and view counters | Already shown, or noise |
 | Full repository lists | The Repositories tab |
 | The bio, company, location and link row copied | Shown beside the README |
-| Badge walls | 8+ badges in 35.4% **[M]**; says nothing about use |
+| Badge walls | 8+ badges in 35.4% **[M]**; every profile looks the same. Draw the stack in the person's own style, grouped |
 | Default template text, even hidden | Left in 10.9% **[M]** |
 | Stock GIFs, random quotes, "passionate developer" filler, skill bars | No information about this person |
 
@@ -126,7 +130,7 @@ All **[J]** unless marked. Exceptions are the two under the leading rule.
 
 | Type | Lead with | Then | Skip |
 |---|---|---|---|
-| Student | Field, stage, what draws them | What they are learning and why; one turn in their path; what they want next | CV layout, long skill lists |
+| Student | Field, stage, what draws them | What they are learning and why; one turn in their path; what they want next | CV layout, ungrouped skill lists |
 | Researcher | The question they study | Papers or talks, how to collaborate | Tool icons |
 | Open-source maintainer | Their role in the main project | Where to get help, how to contribute, funding if wanted | Repo lists |
 | Designer or creative | One piece of their own work as image | What they care about in the craft; work off GitHub | Code metrics |

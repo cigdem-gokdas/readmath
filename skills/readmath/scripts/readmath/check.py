@@ -76,6 +76,8 @@ PERSON = {"what they do, in their words": r"\bI (build|make|write|work|study|des
           "outside code": r"\b(outside|away from|off the keyboard|music|books?|reading|games?|film|art|photography|travel|sport|hobb(y|ies)|cook(ing)?)\b|müzik|kitap|oyun|sinema|sanat|fotoğraf|kod dışında",
           "results": r"\b(won|winner|finalist|prize|award(ed)?|(1st|2nd|3rd|first|second|third) place|published|talk(s)? (at|on)|speaker|scholarship)\b|ödül|birincilik|ikincilik|üçüncülük|burs|yayın"}
 
+TOOLS = re.compile(r"(?<![\w.])(python|typescript|javascript|java|kotlin|swift|dart|go|rust|ruby|php|scala|julia|matlab|r|c\+\+|c#|sql|flutter|react( native)?|vue|svelte|angular|next\.js|node\.js|express|django|flask|fastapi|spring|rails|laravel|postgres(ql)?|mysql|sqlite|mongodb|redis|supabase|firebase|docker|kubernetes|terraform|aws|gcp|azure|git|linux|pytorch|tensorflow|scikit-learn|numpy|pandas|ollama|langchain|mcp|figma|blender|unity|unreal|godot|tailwind|html|css|prisma|graphql)(?![\w+#])", re.I)
+
 
 def check(readme_path, kind="project", types=None, online=False, pinned=()):
     readme = Path(readme_path).resolve()
@@ -453,6 +455,8 @@ class Checker:
             have = [k for k, pat in PERSON.items() if re.search(pat, words, re.I)]
             if len(have) < 3:
                 self.add("warn", 1, "says little about the person" + (f" (found only: {', '.join(have)})" if have else ""), "A profile README is the one place for what GitHub does not show.", "Ask them. Missing: " + ", ".join(k for k in PERSON if k not in have) + ".")
+            tools = {m[0].lower() for m in TOOLS.finditer(words)}
+            if len(tools) < 3: self.add("warn", 1, "no tech stack" + (f" (found only: {', '.join(sorted(tools))})" if tools else ""), "People who hire or team up look for it, and language bars do not show frameworks, databases or AI tools.", "Draw one card with the tools they really used, grouped by job, and name them in the alt text.")
         else:
             need = ["what", "install", "licence"] + ([] if self.types else ["usage"])
             for t in self.types:

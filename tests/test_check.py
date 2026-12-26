@@ -79,7 +79,7 @@ class Check(Base):
 
     def test_type_and_profile_requirements(self):
         self.assertIn("missing: evaluation", self.messages(GOOD, types=["ai model"]))
-        hero = '<img src="h.svg" alt="I write programs for the analytical engine. I was a student of mathematics in London and I love how looms and numbers meet.">\n\n[engine](https://github.com/ada/engine) [mail](https://linkedin.com/in/ada)\n'
+        hero = '<img src="h.svg" alt="I write programs for the analytical engine. I was a student of mathematics in London and I love how looms and numbers meet. Tech stack: Python, SQL, Docker.">\n\n[engine](https://github.com/ada/engine) [mail](https://linkedin.com/in/ada)\n'
         self.write("h.svg", "<svg/>")
         self.assertEqual(self.messages(hero, kind="profile"), "")
 

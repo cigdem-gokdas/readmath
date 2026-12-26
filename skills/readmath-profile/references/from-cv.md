@@ -27,7 +27,9 @@ Score each candidate from 0 to 2 on three questions, and keep the best three to 
 2. **Is it proved?** A link, a place, a result, a number.
 3. **Does it point forward?** It helps explain what they do now or want next.
 
-Side jobs, school grades and lists of tools usually score low.
+Side jobs and school grades usually score low.
+
+The skills section is different: it always becomes the **tech stack** card. Group it by job, drop office tools and anything they would not want to be asked about, and keep about 15 to 32 names. Do not add a tool the CV, the repos or the person does not name.
 
 ## Turn it into sentences
 
