@@ -1,7 +1,7 @@
 ---
 name: readmath-profile
 description: Designs a GitHub profile README (the username/username repo) about the person, not about their repos. Works from a CV or resume (PDF, Word or text), a portfolio link, a few answers, or only the public account, and matches the person's visual taste. Leaves out everything the GitHub page already shows, such as contributions, pinned repos and stats. Use when the user wants to create, redesign or improve their GitHub profile or profile README, or gives a CV for it. Also for "profil readme", "GitHub profilimi düzenle", "CV'mden profil yap".
-license: MIT
+license: Apache-2.0
 compatibility: Needs Python 3.9+ (standard library only), and the readmath skill next to this one. Screenshots need Chrome, Edge or Chromium. The GitHub CLI (gh) is recommended.
 metadata:
   author: cigdem-gokdas

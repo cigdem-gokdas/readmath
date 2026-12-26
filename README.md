@@ -11,4 +11,4 @@ claude plugin install readmath@readmath
 
 Needs Python 3.9+, standard library only. Screenshots need Chrome, Edge or Chromium. Under construction: the full README, made with readmath itself, comes next.
 
-MIT. Bundled fonts: SIL Open Font License.
+Apache-2.0, see [LICENSE](LICENSE). Bundled fonts: SIL Open Font License.

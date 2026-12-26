@@ -1,7 +1,7 @@
 ---
 name: readmath
 description: Shared rules and drawing engine for GitHub READMEs. Draws banners, charts, diagrams, timelines and generative pictures with maths and code as light, dark and phone SVG, checks a README for missing or repeated information, and previews it as GitHub shows it. Use when the user wants README visuals, a banner, an architecture diagram or a chart for GitHub, or a review of a README. For a whole profile README use readmath-profile, for a whole project README use readmath-project; both build on this one.
-license: MIT
+license: Apache-2.0
 compatibility: Needs Python 3.9+ (standard library only). Screenshots need Chrome, Edge or Chromium. The GitHub CLI (gh) is recommended.
 metadata:
   author: cigdem-gokdas

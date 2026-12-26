@@ -1,7 +1,7 @@
 ---
 name: readmath-project
 description: Analyses a software project, runs it, and writes its README with real screenshots, tested commands, architecture diagrams, tables and charts, plus the parts its project type and licence require. Works for libraries, CLIs, web and mobile apps, APIs, AI models, agents and MCP servers, datasets, games, infrastructure, research code, design systems, hardware and courses. Use when the user wants to create, redesign, improve or review the README of a repository. Also for "projeme readme yaz", "bu repoya readme".
-license: MIT
+license: Apache-2.0
 compatibility: Needs Python 3.9+ (standard library only), and the readmath skill next to this one. Screenshots need Chrome, Edge or Chromium. The GitHub CLI (gh) is recommended.
 metadata:
   author: cigdem-gokdas

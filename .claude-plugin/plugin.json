@@ -5,6 +5,6 @@
   "author": { "name": "Çiğdem Gökdaş", "url": "https://github.com/cigdem-gokdas" },
   "homepage": "https://github.com/cigdem-gokdas/readmath",
   "repository": "https://github.com/cigdem-gokdas/readmath",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "keywords": ["readme", "github-profile", "svg", "generative-art", "documentation"]
 }
