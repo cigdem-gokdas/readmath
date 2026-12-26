@@ -1,4 +1,4 @@
-"""python run.py person|project|check|palette|shoot|preview. JSON on stdout."""
+"""python run.py person|style|project|check|palette|shoot|preview. JSON on stdout."""
 import argparse, json, sys, tempfile
 from pathlib import Path
 from . import look
@@ -41,6 +41,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     def cmd(name, help_, parent=True): return sub.add_parser(name, help=help_, parents=[common] if parent else [])
     cmd("person", "public GitHub facts about a user").add_argument("login")
+    p = cmd("style", "the look and taste a user saved in their profile repo"); p.add_argument("login"); p.add_argument("--copy", metavar="PROJECT", help="put their style file into this project")
     p = cmd("project", "facts about a local checkout"); p.add_argument("path"); p.add_argument("--online", action="store_true")
     p = cmd("check", "check a README"); p.add_argument("readme"); p.add_argument("--kind", choices=["project", "profile"], default="project"); p.add_argument("--types", default=""); p.add_argument("--login", help="profile: also find repeats of this account's pinned repos"); p.add_argument("--online", action="store_true")
     p = cmd("palette", "swatch sheet of a light and dark theme"); p.add_argument("hex", nargs="+"); p.add_argument("--fonts", default="technical"); p.add_argument("--dir", default="palette")
@@ -50,6 +51,7 @@ def main(argv=None):
     code = 0
     try:
         if a.cmd == "person": res = look.person(a.login)
+        elif a.cmd == "style": res = look.style(a.login, a.copy)
         elif a.cmd == "project": res = look.project(a.path, a.online)
         elif a.cmd == "check":
             pins = [r["nameWithOwner"] for r in look.person(a.login)["pinned"] or []] if a.login else ()

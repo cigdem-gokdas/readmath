@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: git clone --quiet --depth 1 --branch v0.1.0 https://github.com/cigdem-gokdas/readmath "$RUNNER_TEMP/readmath"
+      - run: git clone --quiet --depth 1 --branch v0.3.0 https://github.com/cigdem-gokdas/readmath "$RUNNER_TEMP/readmath"
       - run: python3 tools/readme_art.py
         env:
           READMATH: ${{ runner.temp }}/readmath/skills/readmath/scripts

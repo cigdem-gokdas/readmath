@@ -59,6 +59,33 @@ class FakeAPI:
         raise AssertionError(path)
 
 
+class Style(unittest.TestCase):
+    def api(self, **files):
+        class A:
+            def get(self, path, data=None):
+                for name, text in files.items():
+                    if path == f"repos/ada/ada/contents/tools/readme_{name}": return {"content": base64.b64encode(text.encode()).decode()}
+                raise look.Missing(path)
+        return A()
+
+    def test_states(self):
+        both = {"style.py": "X = 1", "taste.md": "- Never: çerçeve"}
+        self.assertEqual(look.style("ada", api=self.api())["state"], "first time")
+        self.assertEqual(look.style("ada", api=self.api(**{"style.py": "X = 1"}))["state"], "no taste notes")
+        self.assertEqual(look.style("ada", api=self.api(**{"taste.md": "a"}))["state"], "no style file")
+        r = look.style("@ada", api=self.api(**both)); self.assertEqual((r["state"], r["taste"]), ("ready", "- Never: çerçeve"))
+
+    def test_copy_does_not_replace_another_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            look.style("ada", d, self.api(**{"style.py": "X = 1"})); f = Path(d) / "tools/readme_style.py"; self.assertEqual(f.read_text(encoding="utf-8"), "X = 1")
+            with self.assertRaises(look.LookError): look.style("ada", d, self.api(**{"style.py": "X = 2"}))
+            self.assertEqual(f.read_text(encoding="utf-8"), "X = 1")
+
+    def test_a_failure_is_not_a_first_time(self):
+        api = self.api(); api.get = mock.Mock(side_effect=look.RateLimited("GitHub rate limit reached."))
+        with self.assertRaises(look.RateLimited): look.style("ada", api=api)
+
+
 class Person(unittest.TestCase):
     def test_only_public_and_original(self):
         with mock.patch.object(look, "calendar", return_value=[{"date": "2026-01-03", "count": 40, "level": 4}]):

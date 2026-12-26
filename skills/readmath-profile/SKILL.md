@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Needs Python 3.9+ (standard library only), and the readmath skill next to this one. Screenshots need Chrome, Edge or Chromium. The GitHub CLI (gh) is recommended.
 metadata:
   author: cigdem-gokdas
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # A profile README about a person
@@ -26,6 +26,8 @@ Use whatever there is, in this order:
 Write a list with two columns, "the page shows it" and "only we know it". The README is made from the second column.
 
 ## 2. Ask once
+
+First run `run.py style LOGIN`. If their look is saved, skip the questions about taste. If not, ask them together with these, as in the readmath skill's `references/first-time.md`.
 
 One round, at most five questions, only what is still open. Use the question tool if there is one, in the user's language, with options taken from what you found.
 

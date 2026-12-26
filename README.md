@@ -34,13 +34,19 @@ Then say what you want:
 
 Nothing is published before you have seen it and said yes.
 
-## Your own style
+## The first time
 
-1. Claude looks at your repos and asks once what you like and cannot stand.
-2. You see three directions, each with its own colours, type and one signature form, and pick one.
-3. It is saved as `tools/readme_style.py` in your profile repo. Every later README uses that file, so your repos look related but not the same.
+Installing asks nothing. Just say what you want; the first README starts with a short introduction in the chat:
 
-The pastel drawings on this page come from [one such file](tools/readme_style.py). It belongs to the author; the skill draws a different one for you.
+1. Claude asks once what you have (a CV, a site, a few lines), what you like and what you cannot stand.
+2. You see two or three directions, drawn with your own name or project, and pick one.
+3. If you want one look for all your repos, and after your yes, it is saved in your profile repo: `tools/readme_style.py` holds the drawing style, `tools/readme_taste.md` your wishes in words.
+
+Later READMEs start from those two files, on any computer, so nobody asks you again. You can also say it all at once:
+
+> Make my profile README from cv.pdf. I like pastel colours and flowers. No frames, short texts.
+
+Your CV is only read, never copied into a repo. The pastel drawings on this page come from [the author's style file](tools/readme_style.py); yours will be different.
 
 ## How it works
 
@@ -82,7 +88,7 @@ python3 skills/readmath/scripts/run.py check path/to/README.md --kind project
 python3 skills/readmath/scripts/run.py preview path/to/README.md out
 ```
 
-Other apps can use the MCP server. Its command is `python3 skills/readmath/scripts/mcp_server.py`, and it offers five tools: `guide`, `look_at_person`, `look_at_project`, `check_readme` and `preview_readme`.
+Other apps can use the MCP server. Its command is `python3 skills/readmath/scripts/mcp_server.py`, and it offers six tools: `guide`, `look_at_person`, `look_at_style`, `look_at_project`, `check_readme` and `preview_readme`.
 
 ## Tech stack
 

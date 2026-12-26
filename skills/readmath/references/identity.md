@@ -26,7 +26,7 @@ A project with its own brand or interface keeps its colours in its screens.
 
 - **No frame, no background box.** Pictures stand on the page itself: a transparent sheet, a light and a dark version from `render`, text in the page's own black or white. A card, panel or coloured night around everything looks like an advert, and people tire of it. Only draw one when the person asks for it.
 - **A colour with a meaning stays with its meaning.** If someone wants a colour for one thing, such as the flower they are named after, use it there and nowhere else.
-- **Drawn things in pastel**, each with a base and a light tone, so they read on white and on dark without an outline.
+- **Two tones for every drawn thing**, a base and a lighter one, so it reads on white and on dark without an outline. Which colours is the person's choice.
 - **Screenshots** go in as plain `<img>` tags, without a frame. One line of ordinary text says what they show. JPEGs around 1400 px wide, quality 78, stay under 300 KB.
 - **The architecture is a drawing**: `things.architecture` puts small objects (phone, cloud, database) where a flow chart has boxes. See `charts-and-parts.md`.
 - **Several languages.** Pictures hold words, so each README language needs its own set: English in `art/`, Turkish in `art/tr/`. Keep the texts in one table in `readme_art.py` and loop over it.
@@ -47,4 +47,4 @@ def bars(title, rows, ...): ...                # charts in the same hand
 
 Each project gets a copy next to its own `tools/readme_art.py`, so it can redraw alone.
 
-Before you draw for any repo, look for this file in the user's profile repo and use it. Do not invent a second style. If it does not fit a project, extend the file and tell the user.
+Before you draw for any repo, look for this file in the user's profile repo (`run.py style LOGIN`) and use it. What the code cannot say goes into `readme_taste.md`: see `first-time.md`. Do not invent a second style. If it does not fit a project, extend the file and tell the user.

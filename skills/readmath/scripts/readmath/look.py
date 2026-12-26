@@ -225,6 +225,26 @@ def person(login, api=None, limit=None):
             "readme_excerpts": excerpts, "profile_readme": existing, "already_on_page": "avatar, name, bio, location, links, followers, organisations, achievements, pinned or popular repos, contribution calendar, activity: do not repeat them", "signals": signals(repos, langs, act, profile), "gaps": person_gaps(profile, repos, existing, pinned), "notes": notes}
 
 
+STYLE, TASTE = "tools/readme_style.py", "tools/readme_taste.md"
+
+
+def style(login, copy=None, api=None):
+    """The saved look of a person: the style file and the taste notes in their profile repo. copy: a project folder that gets the style file."""
+    api = api or GitHub(); login = login.strip().lstrip("@").rstrip("/").split("/")[-1]
+    if not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})", login): raise LookError(f"not a GitHub login: {login!r}")
+    def read(path):
+        try: return base64.b64decode(api.get(f"repos/{login}/{login}/contents/{path}")["content"]).decode("utf-8")
+        except Missing: return None
+    code, taste = read(STYLE), read(TASTE); copied = None
+    if copy and code:
+        f = Path(copy) / STYLE
+        if f.is_file() and f.read_text(encoding="utf-8") != code: raise LookError(f"{f} is different from the one in the profile repo. Compare them before you replace it.")
+        f.parent.mkdir(parents=True, exist_ok=True); f.write_text(code, encoding="utf-8"); copied = str(f)
+    state = "ready" if code and taste is not None else "first time" if not code and taste is None else "no taste notes" if code else "no style file"
+    return {"login": login, "state": state, "style_file": f"https://github.com/{login}/{login}/blob/HEAD/{STYLE}" if code else None, "taste": taste, "copied_to": copied,
+            "next": "Follow the taste notes and draw with the style file." if state == "ready" else "Follow references/first-time.md."}
+
+
 def person_gaps(profile, repos, existing, pinned):
     site = profile.get("blog") or profile.get("website")
     g = [("What do you do, in your own words, and what pulled you to it?", "GitHub has no field for it" if not profile.get("bio") else f"the bio is already on the page, go beyond it: {profile['bio']!r}"),
