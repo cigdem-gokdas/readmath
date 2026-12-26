@@ -22,6 +22,13 @@ A project with its own brand or interface keeps its colours in its screens. The 
 2. Draw three directions, each as the profile hero and two project heroes side by side, light and dark. Judge them as families. Show them and let the person choose. With "just do it", choose and say why.
 3. The signature must work in one colour, at 440 px wide, and with any project of theirs. Try it on the most different one.
 
+## A style that works, in parts
+
+- **One night for both themes.** A picture with its own dark card looks the same on light and dark pages. Then two files are enough: desktop and phone. Test the text against the card with `on=`.
+- **Screenshots** sit inside the same card with one line under them. Embed JPEGs around 1400 px wide, quality 78, so each stays under 300 KB.
+- **Diagrams and charts** take the theme from the sheet. For a card of your own, set `s.t` to a copy of the theme with your `bg`, `panel` and `line` before you call `parts.flow` or a chart.
+- **Growth.** Draw the subject for t from 0 to 1 in four or five frames and let it build itself once.
+
 ## Keep it
 
 Save `tools/readme_style.py` in the `username/username` repo:

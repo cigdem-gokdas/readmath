@@ -30,6 +30,12 @@ If a declared command fails, that is a finding: the README would have been wrong
 | Hardware | the pinout or wiring from the design files, and a photo | the user supplies the photo |
 | Infra | the real resource graph or plan | parse the config files, draw with `parts.flow`. Never apply changes |
 
+## Play it, do not only open it
+
+One screen is an opening. Write a short browser script that does the main job from start to end, and take a picture at each step: open, first action, the central moment, the result. Number the lines under the pictures and they explain the use better than a list. Leave out what gives the ending away in a game, and anything private.
+
+Then test the install commands of the README in a fresh clone, with a new environment.
+
 ## A good screenshot
 
 - Shows the main job half done or done, never an empty state, a login form or an error.
