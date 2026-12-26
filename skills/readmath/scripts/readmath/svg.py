@@ -92,8 +92,8 @@ class Sheet:
     # -- type
     def face(self, font): return self.t.fonts.get(font, font)
 
-    def text(self, s, x, y, size=15, fill="ink", font="body", anchor="start", track=0, limit=None, **kw):
-        """Draw one line, baseline at y. limit: shrink to fit this width, or fail if it gets unreadable. Returns its width."""
+    def text(self, s, x, y, size=15, fill="ink", font="body", anchor="start", track=0, limit=None, on=None, **kw):
+        """Draw one line, baseline at y. on: the colour under it, for the contrast check. limit: shrink to fit this width, or fail if it gets unreadable. Returns its width."""
         face = self.face(font)
         if limit: size = ty.fit(s, size, face, limit, 11)
         w = ty.width(s, size, face, track); x0 = x - {"start": 0, "middle": w / 2, "end": w}[anchor]
@@ -105,7 +105,7 @@ class Sheet:
                 if key not in self.glyphs: self.glyphs[key] = f"g{len(self.glyphs)}"; self.defs.append(f'<path id="{self.glyphs[key]}" d="{path}"/>')
                 out.append(f'<use href="#{self.glyphs[key]}"' + (f' x="{n(pos)}"' if pos else "") + "/>")
             pos += adv + track / k
-        self.words.append((s, x0, y - size * .74, x0 + w, y + size * .2, size, self.color(fill), "transform" in kw))
+        self.words.append((s, x0, y - size * .74, x0 + w, y + size * .2, size, self.color(fill), "transform" in kw, self.color(on) if on else None))
         self.add(f'<g fill="{self.color(fill)}" transform="translate({n(x0)} {n(y)}) scale({k:.4g})"{self._attrs({a: b for a, b in kw.items() if a != "transform"})}>{"".join(out)}</g>')
         return w
 
@@ -138,11 +138,11 @@ class Sheet:
         """Text outside the sheet, too small, too faint, or on top of other text."""
         from .color import contrast
         out, ws = [], self.words
-        for s, x0, y0, x1, y1, size, col, moved in ws:
+        for s, x0, y0, x1, y1, size, col, moved, on in ws:
             if size < 11: out.append(f"{s!r} is {size:.1f}px, below 11")
             if moved: continue
             if x0 < -.5 or y0 < -.5 or x1 > self.w + .5 or y1 > self.h + .5: out.append(f"{s!r} leaves the sheet ({x0:.0f},{y0:.0f} to {x1:.0f},{y1:.0f} in {self.w}x{self.h})")
-            if max(contrast(col, self.t.bg), contrast(col, self.t.panel), contrast(col, self.t.main), contrast(col, self.t.glow)) < 4.5: out.append(f"{s!r} is too faint")
+            if (contrast(col, on) if on else max(contrast(col, c) for c in (self.t.bg, self.t.panel, self.t.main, self.t.glow))) < 4.5: out.append(f"{s!r} is too faint")
         for i, a in enumerate(ws):
             for b in ws[i + 1:]:
                 if not (a[7] or b[7]) and min(a[3], b[3]) - max(a[1], b[1]) > 1 and min(a[4], b[4]) - max(a[2], b[2]) > 2: out.append(f"{a[0]!r} overlaps {b[0]!r}")
@@ -174,5 +174,5 @@ def picture(name, label, width, out="art", mobile=False, link=None):
     src = [f'    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="{out}/{name}-mobile-dark.svg">',
            f'    <source media="(max-width: 600px)" srcset="{out}/{name}-mobile-light.svg">'] if mobile else []
     src.append(f'    <source media="(prefers-color-scheme: dark)" srcset="{out}/{name}-dark.svg">')
-    tag = "\n".join(["  <picture>", *src, f'    <img src="{out}/{name}-light.svg" width="{n(width)}" alt="{escape(label, quote=True)}">', "  </picture>"])
-    return f'  <a href="{escape(link)}">\n{tag}\n  </a>' if link else tag
+    tag = "\n".join(["<picture>", *src, f'    <img src="{out}/{name}-light.svg" width="{n(width)}" alt="{escape(label, quote=True)}">', "</picture>"])
+    return f'<a href="{escape(link)}">\n{tag}\n</a>' if link else tag

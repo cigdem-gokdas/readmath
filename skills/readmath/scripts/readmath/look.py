@@ -221,7 +221,7 @@ def person(login, api=None, limit=None):
     return {"login": login, "url": u.get("html_url"), "type": u.get("type"), "since": (u.get("created_at") or "")[:10], "followers": u.get("followers"),
             "profile": profile, "repos": repos, "forks_with_own_commits": forks, "fork_count": len(forked),
             "languages": {"bytes": dict(langs.most_common()), "outliers": outliers}, "pinned": pinned,
-            "calendar": {"days": days, "source": "github.com public profile (what a logged-out visitor sees)"} if days else None, "activity": act,
+            "activity": act,
             "readme_excerpts": excerpts, "profile_readme": existing, "already_on_page": "avatar, name, bio, location, links, followers, organisations, achievements, pinned or popular repos, contribution calendar, activity: do not repeat them", "signals": signals(repos, langs, act, profile), "gaps": person_gaps(profile, repos, existing, pinned), "notes": notes}
 
 

@@ -21,7 +21,7 @@ Use whatever there is, in this order:
 1. **A CV.** Follow [references/from-cv.md](references/from-cv.md).
 2. **Their own site or portfolio**, if they link to it.
 3. **The account:** `python3 "SKILL/scripts/run.py" person LOGIN`. Its main use here is to know what the page already shows.
-4. **The current profile README.** Keep what is true and personal. Drop what repeats the page, and say so.
+4. **The current profile README.** A source of facts, not of design: find your own idea first, unless they want to keep the look. Keep what is true and personal. Drop what repeats the page, and say so.
 
 Write a list with two columns, "the page shows it" and "only we know it". The README is made from the second column.
 

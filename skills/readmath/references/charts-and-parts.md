@@ -12,6 +12,23 @@ tag = render(draw, "speed", themes("#0f766e"), (880, 190), label="ripgrep 82 ms,
 
 `ValueError` means the data or the box is wrong. The message says what to change. Fix the cause: do not cut labels or drop rows to make the error go away.
 
+## The sheet itself
+
+`s.w`, `s.h`, `s.mobile`. Colours by theme name (`bg panel line ink dim main pop glow on`, `ramp0`…, `hue0`…) or hex. Fonts: `display body bold mono`. Extra attributes go in as keywords (`opacity=.5`, `class_="a"`).
+
+| Call | Does |
+|---|---|
+| `s.path(points or "M…", fill, stroke, width, close)`, `s.line(x1, y1, x2, y2, stroke, width)` | shapes and curves |
+| `s.circle(x, y, r, fill, stroke, width)`, `s.rect(x, y, w, h, fill, r, stroke, width)` | basic forms |
+| `s.text(t, x, y, size, fill, font, anchor, limit=w, on=colour)` | one line, baseline at y, shrinks to `limit`, returns its width. `on` names the colour under it when that is a shape of yours |
+| `s.para(t, x, y, limit, size, fill)` | wrapped text, returns the next free y |
+| `s.width(t, size, font)` | measure before you place |
+| `with s.group(transform="…"):` | groups |
+| `s.group(**s.rise(i))`, `s.path(p, stroke="main", **s.trace(seconds))` | an entrance, a line that draws itself |
+| `s.add(raw_svg)`, `s.style(css)`, `s.uid()` | gradients, clips, own motion |
+
+`problems()` compares text with text and with the sheet's edge. It does not see a line or shape running through a word: look at the PNG for that.
+
 ## Picture or text?
 
 Use Markdown, not a picture, for anything people copy, search or translate: commands, config keys, API tables, versions, links, contributor steps. Pictures cannot be searched or copied, and a screen reader only gets the label.

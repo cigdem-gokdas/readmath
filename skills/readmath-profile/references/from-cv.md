@@ -44,6 +44,10 @@ CVs are full of dates, so a timeline is the first thing everyone draws. It works
 
 Open entries ("since 2024") need a decision for the picture to stay true: draw them open-ended, not up to today's date.
 
+## Follow the links
+
+A CV names the work, the work holds the ideas. Open what it links to: the merged pull request, the app, the paper, the film. One rule, table or shape from the person's own work makes a better picture than anything invented. Read only, and only public pages.
+
 ## Taste
 
 A CV says little about taste. Its colours and typeface are weak evidence, because templates choose them. Better evidence: their portfolio site, the interfaces they built, earlier versions of their profile. Best: ask.

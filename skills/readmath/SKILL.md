@@ -57,7 +57,7 @@ Write one script in the user's repo, `tools/readme_art.py`, that draws everythin
 
 ```python
 import os, sys
-sys.path.insert(0, os.environ.get("READMATH", "SKILL/scripts"))   # write the real path in the default
+sys.path.insert(0, os.environ["READMATH"])   # run with READMATH="SKILL/scripts"; no path of your computer in a public file
 from readmath import themes, render, maths, charts, parts
 
 T = themes("#0f766e", accent="#c2410c", fonts="editorial")   # take these from the idea, not from here
