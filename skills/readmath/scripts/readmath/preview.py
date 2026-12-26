@@ -209,7 +209,7 @@ def preview(readme, outdir, offline=False, shots=True):
             if shots:
                 h = height(f)
                 png = out / f"{theme}-{name}.png"
-                with contextlib.redirect_stdout(sys.stderr): shoot(f, png, max(500, width), h, 5000, 1, theme == "dark")
+                with contextlib.redirect_stdout(sys.stderr): shoot(f, png, max(500, width), h, 5000, 1, theme == "dark", still=True)
                 if width < 500: crop_width(png, width)
                 entry.update(png=str(png), height=h)
             made.append(entry)
