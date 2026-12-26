@@ -27,6 +27,7 @@ A project with its own brand or interface keeps its colours in its screens. The 
 - **One night for both themes.** A picture with its own dark card looks the same on light and dark pages. Then two files are enough: desktop and phone. Test the text against the card with `on=`.
 - **Screenshots** sit inside the same card with one line under them. Embed JPEGs around 1400 px wide, quality 78, so each stays under 300 KB.
 - **Diagrams and charts** take the theme from the sheet. For a card of your own, set `s.t` to a copy of the theme with your `bg`, `panel` and `line` before you call `parts.flow` or a chart.
+- **Several languages.** Pictures hold words, so each README language needs its own set: English in `art/`, Turkish in `art/tr/`. Keep the texts in one table in `readme_art.py` and loop over it.
 - **Growth.** Draw the subject for t from 0 to 1 in four or five frames and let it build itself once.
 
 ## Keep it

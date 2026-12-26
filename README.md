@@ -1,14 +1,105 @@
+<picture>
+  <source media="(max-width: 600px)" srcset="art/hero-mobile.svg">
+  <img src="art/hero.svg" width="860" alt="readmath. A Claude skill that designs GitHub READMEs. Every picture is drawn with maths and code. For your profile and your projects. A crocus made of dots grows out of a README page.">
+</picture>
+
 # readmath
 
-A Claude skill that designs GitHub READMEs, for profiles and for projects. It reads the account or runs the project first, asks a few questions about the person, and draws every picture with maths and code.
+You give Claude your CV, your account or a project. It reads and runs what is there, asks you a few questions once, and writes a README with pictures made for you. No contribution graphs, no badge walls, no stat cards, no image generators.
 
-Its first rule: say what the page does not already show. No contribution graphs, no cards for pinned repos, no star counters.
+<img src="art/profile.svg" width="424" alt="A profile README: hero with a crocus, tech stack card and the path from computer engineering to mathematics"> <img src="art/sherlockai.svg" width="424" alt="The README of SherlockAI: a detective made of dots and a real screen of the game">
+<img src="art/photo2avatar.svg" width="424" alt="The README of photo2avatar: a talking face, the pipeline in pictures"> <img src="art/photo2object.svg" width="424" alt="The README of photo2object: a mug beside a ruler, and real results">
+
+*Four real READMEs in one person's style. Yours will look like you.*
+
+## Install
+
+You need [Claude Code](https://claude.com/claude-code) and Python 3.9 or newer. There is nothing else to install. Screenshots also need Chrome, Edge or Chromium.
 
 ```bash
 claude plugin marketplace add cigdem-gokdas/readmath
 claude plugin install readmath@readmath
 ```
 
-Needs Python 3.9+, standard library only. Screenshots need Chrome, Edge or Chromium. Under construction: the full README, made with readmath itself, comes next.
+Then say what you want:
 
-Apache-2.0, see [LICENSE](LICENSE). Bundled fonts: SIL Open Font License.
+| You say | You get |
+|---|---|
+| "Make my profile README from cv.pdf" | who you are, your tech stack, your path, how to reach you |
+| "Make a style for all my repos" | three directions drawn for you to choose from |
+| "Write the README of this project" | real screens, tested commands, tech stack, a diagram of how it works |
+| "Check my README" | a list of what is broken, missing or repeated, with fixes |
+
+Nothing is published before you have seen it and said yes.
+
+## Your own style
+
+1. Claude looks at your repos and asks once what you like and cannot stand.
+2. You see three directions, each with its own colours, type and one signature form, and pick one.
+3. It is saved as `tools/readme_style.py` in your profile repo. Every later README uses that file, so your repos look related but not the same.
+
+The violet night on this page is [one such file](tools/readme_style.py). It belongs to the author; the skill draws a different one for you.
+
+## How it works
+
+<picture>
+  <source media="(max-width: 600px)" srcset="art/flow-mobile.svg">
+  <img src="art/flow.svg" width="860" alt="How a README is made: your material is read and run and you are asked once, one style is chosen for all repos, pictures are drawn from formulas, everything is checked in light, dark and on phones, and published only after your yes">
+</picture>
+
+A picture starts as a formula: shapes are distances, colours are measured for contrast, and letters are outlines, so an SVG looks the same everywhere. A drawing that does not fit its sheet or cannot be read is reported before you see it.
+
+| Skill | What it does |
+|---|---|
+| [`readmath`](skills/readmath/SKILL.md) | the rules, the drawing engine, the checker and the preview |
+| [`readmath-profile`](skills/readmath-profile/SKILL.md) | a README about a person, from a CV or a few answers |
+| [`readmath-project`](skills/readmath-project/SKILL.md) | analyses and runs a project, then writes its README |
+
+## What the rules come from
+
+<picture>
+  <source media="(max-width: 600px)" srcset="art/found-mobile.svg">
+  <img src="art/found.svg" width="860" alt="What 540 profile READMEs do: 75.7 % repeat what the page already shows, 68.5 % say who the person is, 56.1 % show their tools, 1.1 % read like a CV">
+</picture>
+
+We read 540 profile READMEs and 560 project READMEs and wrote down what they contain. The profile and the project skill each carry a standard built on that, and each rule says whether it was measured, documented or is our judgement. A number shows what people do, not that it works.
+
+[Profiles](research/profiles.md) · [Projects](research/projects.md) · [What GitHub allows](research/platform.md) · [Earlier tools](research/prior-art.md)
+
+## Without Claude Code
+
+The parts are plain Python. The checker and the preview work on any README:
+
+```bash
+git clone https://github.com/cigdem-gokdas/readmath && cd readmath
+python3 skills/readmath/scripts/run.py check path/to/README.md --kind project
+python3 skills/readmath/scripts/run.py preview path/to/README.md out
+```
+
+Other apps can use the MCP server. Its command is `python3 skills/readmath/scripts/mcp_server.py`, and it offers five tools: `guide`, `look_at_person`, `look_at_project`, `check_readme` and `preview_readme`.
+
+## Tech stack
+
+| Part | Technology | What it does here |
+|---|---|---|
+| Skills | Markdown, Claude Code plugin | what Claude reads and follows |
+| Drawing | Python standard library, SVG | shapes, type, charts, diagrams, animation |
+| Preview and screens | Chrome, Edge or Chromium | shows the README in light, dark and on a phone |
+| Connection | MCP over stdio | the same tools for other apps |
+| Quality | unittest, GitHub Actions | tests on Linux, macOS and Windows |
+
+## Test
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+## Limits
+
+- The preview is close to GitHub's page, not identical.
+- Private repos and private contributions are not read.
+- A project that needs special hardware or accounts can only be shown as far as it runs on your machine. The skill says so instead of inventing a screen.
+
+## License
+
+[Apache 2.0](LICENSE). Keep the [NOTICE](NOTICE) file if you redistribute it. The bundled fonts are under the SIL Open Font License.
