@@ -31,7 +31,7 @@ Four rules decide everything:
 | Profile | avatar, name, bio, location, links, followers, pinned and popular repos with description, language and stars, contribution calendar, activity, achievements, organisations | the person: what they do in their own words, how they got here, what they study or work on now, experience and results outside GitHub, what they care about and make away from code, what to write to them about |
 | Project | name, about line, topics, stars, forks, languages, contributors, releases, file list | what it is for, what it looks like running, how to start, how it works, its limits, the licence in one line |
 
-A contribution graph is wrong in a profile README in every form: widget, snake, garden, or one you draw yourself. So is a grid of cards for the pinned repos. A project may appear in a profile only as part of the person's story, with what the pin cannot tell: why it exists, their part in it, what came of it. Work that is not on GitHub is welcome.
+A contribution graph is wrong in a profile README in every form: widget, snake, garden, or one you draw yourself. So is a grid of cards for the pinned repos. So is any introduction of projects: what a project is and does belongs in its own README. Jobs, studies, prizes and work outside GitHub are welcome, as facts about the person, one line each.
 
 Exceptions: the user asks for it after you have told them it repeats the page, or their profile is set to private, which hides these parts.
 

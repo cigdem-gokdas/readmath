@@ -48,7 +48,7 @@ A README is not a CV. The CV lists everything so that nothing is missed. The pro
 
 - One line that says what they do, in the first person, concrete.
 - Then three to five blocks from the menu in the requirements file, the ones where this person has something real to say. A block with one weak fact is dropped, not padded.
-- A project appears only inside the story: why, their part, what came of it.
+- **No project introductions.** Not as cards, not as a list, not as one paragraph per project. What a project is, does and looks like belongs in that project's own README. Offer to write that one with `readmath-project`. In the profile say what kind of things they make ("I build voice tools for Turkish"), not which repos. A prize or a job is one line about the person, without a description of the product.
 - Skills are shown by what they were used for. A bare list of twenty tools says nothing.
 - One way to reach them, and what for.
 

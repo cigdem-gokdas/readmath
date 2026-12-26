@@ -436,12 +436,15 @@ class Checker:
             for pat, what, shown in rules:
                 if prof and re.search(pat, t, re.I): self.add("error", ln, f"repeats the page: {what}", f"GitHub already shows {shown} on the same {where}.", "Remove the section."); break
         if not prof: return
-        src = self.text.split("\n")
-        for name in self.pinned:
-            for i, ln in enumerate(src, 1):
-                m = re.search(rf"github\.com/{re.escape(name)}(?![\w-])", ln, re.I)
-                if m and len(re.findall(r"\w{2,}", re.sub(r"<[^>]*>|https?://\S+|\([^)]*\)", " ", " ".join(src[i - 1:i + 1])))) < 14:
-                    self.add("warn", i, f"{name} is already pinned", "Its name, description and language are on the same page.", "Leave it out, or tell what the pin cannot: why you made it, your part, what came of it."); break
+        for level, t, ln in self.d["headings"]:
+            if re.search(r"^\W*((my|some|featured|selected|recent|other|top|öne çıkan|bazı|son) )?(open[- ]source )?(projects?|repos(itories)?|projeler(im|imden)?|repolar(ım)?)\b", t, re.I):
+                self.add("error", ln, f"introduces projects: {t[:40]}", "The profile is about the person. A project is introduced in its own README.", "Remove the section. Say in one sentence what kind of things they make.")
+        owners = {x.split("/")[0] for x in self.pinned}; repos = {}
+        for u, ln in [*self.d["links"], *[(u, l) for u, _, l in self.d["images"]]]:
+            m = re.match(r"https?://github\.com/([\w-]+)/([\w.-]+)/?$", u)
+            if m and (m[1].lower() in owners or f"{m[1]}/{m[2]}".lower() in self.pinned): repos.setdefault(m[2].lower(), ln)
+        if repos:
+            self.add("error" if len(repos) > 2 else "warn", min(repos.values()), f"points at {len(repos)} of their own repos: {', '.join(sorted(repos))}", "Pins already show them, and each project has its own README.", "Write about the person here. Move the introduction to the project's README.")
 
     def required(self):
         """Is the information a reader needs here? Looks at the README and the alt text of its pictures."""

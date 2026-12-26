@@ -14,10 +14,11 @@ class Repeats(unittest.TestCase):
     def test_contributions_in_any_style(self):
         for alt in ("My GitHub contributions in the last 12 months, one flower a day", "210 contributions in bloom", "Current streak"):
             self.assertTrue(any("repeats the page" in m for m in run(f"![{alt}](https://x.dev/a.svg)")), alt)
-    def test_pinned_card_but_not_a_story(self):
+    def test_projects_belong_in_their_own_readme(self):
         card = "[![tool](https://x.dev/a.svg)](https://github.com/ada/tool)"
-        story = "I wrote [tool](https://github.com/ada/tool) because my grandmother could not read her pill box, and now two clinics near her use it every day."
-        self.assertTrue(any("pinned" in m for m in run(card, pinned=["ada/tool"]))); self.assertFalse(any("pinned" in m for m in run(story, pinned=["ada/tool"])))
+        self.assertTrue(any("their own repos" in m for m in run(card, pinned=["ada/tool"])))
+        self.assertTrue(any("introduces projects" in m for m in run("## Projelerim\n\nx"))); self.assertTrue(any("introduces projects" in m for m in run("## Featured projects\n\nx")))
+        self.assertFalse(any("own repos" in m for m in run("I wrote a module for [looms](https://github.com/bob/looms).", pinned=["ada/tool"])))
     def test_person(self):
         self.assertTrue(any("little about the person" in m for m in run("# Ada\n\nPython, Go")))
         self.assertFalse(any("little about the person" in m for m in run("I build looms. I studied at a university, moved from weaving, and I am learning Rust because I love patterns.")))
