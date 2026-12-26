@@ -12,7 +12,12 @@ from readmath import __version__, look
 from readmath.check import check
 
 SKILL = Path(__file__).resolve().parent.parent
-TOPICS = {"start": SKILL / "SKILL.md", **{f.stem: f for f in sorted((SKILL / "references").glob("*.md"))}}
+TOPICS = {"start": SKILL / "SKILL.md"}
+for part in ("readmath-profile", "readmath-project"):
+    f = SKILL.parent / part / "SKILL.md"
+    if f.is_file(): TOPICS[part.split("-")[1]] = f
+for folder in ("readmath", "readmath-profile", "readmath-project"):
+    TOPICS.update({f.stem: f for f in sorted((SKILL.parent / folder / "references").glob("*.md"))})
 text = lambda d: {"type": "string", "description": d}
 
 
@@ -20,7 +25,7 @@ def tool(name, about, props, need): return {"name": name, "description": about, 
 
 
 TOOLS = [
-    tool("guide", "How to design a GitHub README. Read topic 'start' first, before writing or changing any README. Then read the topics it names.", {"topic": {"type": "string", "enum": list(TOPICS)}}, ["topic"]),
+    tool("guide", "How to design a GitHub README. Read topic 'start' first, then 'profile' or 'project', before writing or changing any README. 'from-cv' turns a CV into a profile.", {"topic": {"type": "string", "enum": list(TOPICS)}}, ["topic"]),
     tool("look_at_person", "Public GitHub facts about a user, design signals with evidence, and what still has to be asked.", {"login": text("GitHub user name")}, ["login"]),
     tool("look_at_project", "Type, commands, licence, environment variables and gaps of a project folder on this computer.", {"path": text("absolute path of the project")}, ["path"]),
     tool("check_readme", "Finds missing information, blocks that repeat the GitHub page, broken links, empty phrases and unsafe pictures.",
@@ -30,7 +35,7 @@ TOOLS = [
 
 
 def call(name, a):
-    if name == "guide": return TOPICS[a["topic"]].read_text(encoding="utf-8").replace("${CLAUDE_SKILL_DIR}", str(SKILL)).replace('"SKILL/', f'"{SKILL}/')
+    if name == "guide": return TOPICS[a["topic"]].read_text(encoding="utf-8").replace("${CLAUDE_SKILL_DIR}", str(TOPICS[a["topic"]].parent)).replace('"SKILL/', f'"{SKILL}/')
     if name == "look_at_person": r = look.person(a["login"])
     elif name == "look_at_project": r = look.project(a["path"])
     elif name == "check_readme":

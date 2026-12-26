@@ -4,7 +4,7 @@
 
 Collect ten true facts, then look for one that can be drawn. Good places to look, in this order:
 
-1. **A meaning.** A name, a project name or a home town often is a thing. "Çiğdem" is the Turkish word for crocus, so that profile blooms.
+1. **A meaning.** A name, a project name or a home town often is a thing: a surname that means weaver, a tool named after a bird, a town at a river mouth.
 2. **A structure.** What the work looks like from inside: a compiler is a tree, a queue is a line, a synthesizer is a wave, a map app is contours.
 3. **A number.** One measured fact that surprises: 9 ms, 52 face shapes, 1,204 commits on Sundays. Make it the picture.
 4. **A habit.** Mornings or nights, one language or twelve, many small tools or one long project. Only from public data, and shown as a fact, never as a judgement of character.
@@ -18,13 +18,13 @@ Then test it:
 
 One idea carries the whole page. The hero shows it at full strength, the other pictures borrow its shape, line or motion. Do not start a second idea.
 
-Do not copy the crocus, a terminal window or a petal chart just because they appear in the examples. Those belong to one person.
+Do not copy the pictures in the examples of this repo. Those belong to one person or project.
 
 ## Colour
 
 `themes(seed, accent, fonts, tint)` makes both themes and guarantees contrast. You choose the seed.
 
-- Order of evidence: what the person said, then the brand colours in the project, then the subject itself (a crocus is violet and saffron), then the mood.
+- Order of evidence: what the person said, then the brand colours in the project, then the subject itself (copper, moss, a night sky), then the mood.
 - One main colour, one accent, greys. The accent marks one or two things per picture.
 - `hue0` to `hue5` are only for real categories in data.
 - Purple-to-blue gradients and neon on black are what a machine picks when it has no reason. Use them only with a reason.
