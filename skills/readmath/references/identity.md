@@ -7,14 +7,14 @@ Someone who opens three repos of the same person should feel the same hand. Offe
 | Always the same | Changes per repo |
 |---|---|
 | Theme: seed, accent, font pair | The subject of the picture, taken from what the project does |
-| One signature form: a line, a curve, a texture or a frame that belongs to the person | What the form does here: it bends into the project's data, route or shape |
+| One signature form: a line, a curve, a texture or a way of printing that belongs to the person | What the form does here: it bends into the project's data, route or shape |
 | Hero layout: size, where the name sits, where the picture sits | Title and one sentence |
-| Style of charts, diagrams and screenshot frames | Their content |
+| Style of charts and architecture drawings | Their content |
 | Order and tone of the text | The facts |
 
 The same banner with another title is a template, not an identity. Test: hide the titles. The family is visible, and each repo can still be told apart.
 
-A project with its own brand or interface keeps its colours in its screens. The frame around them is the person's.
+A project with its own brand or interface keeps its colours in its screens.
 
 ## Make it
 
@@ -24,9 +24,11 @@ A project with its own brand or interface keeps its colours in its screens. The 
 
 ## A style that works, in parts
 
-- **One night for both themes.** A picture with its own dark card looks the same on light and dark pages. Then two files are enough: desktop and phone. Test the text against the card with `on=`.
-- **Screenshots** sit inside the same card with one line under them. Embed JPEGs around 1400 px wide, quality 78, so each stays under 300 KB.
-- **Diagrams and charts** take the theme from the sheet. For a card of your own, set `s.t` to a copy of the theme with your `bg`, `panel` and `line` before you call `parts.flow` or a chart.
+- **No frame, no background box.** Pictures stand on the page itself: a transparent sheet, a light and a dark version from `render`, text in the page's own black or white. A card, panel or coloured night around everything looks like an advert, and people tire of it. Only draw one when the person asks for it.
+- **A colour with a meaning stays with its meaning.** If someone wants a colour for one thing, such as the flower they are named after, use it there and nowhere else.
+- **Drawn things in pastel**, each with a base and a light tone, so they read on white and on dark without an outline.
+- **Screenshots** go in as plain `<img>` tags, without a frame. One line of ordinary text says what they show. JPEGs around 1400 px wide, quality 78, stay under 300 KB.
+- **The architecture is a drawing**: `things.architecture` puts small objects (phone, cloud, database) where a flow chart has boxes. See `charts-and-parts.md`.
 - **Several languages.** Pictures hold words, so each README language needs its own set: English in `art/`, Turkish in `art/tr/`. Keep the texts in one table in `readme_art.py` and loop over it.
 - **Growth.** Draw the subject for t from 0 to 1 in four or five frames and let it build itself once.
 
@@ -40,7 +42,7 @@ from readmath import themes
 T = themes("#...", accent="#...", fonts="...")
 def signature(s, box, values=None): ...        # the form, fed by numbers of the project
 def hero(s, title, line, subject): ...         # the shared layout, subject(s, box) draws the project
-def frame(s, box, ...): ...                    # around screenshots
+def bars(title, rows, ...): ...                # charts in the same hand
 ```
 
 Each project gets a copy next to its own `tools/readme_art.py`, so it can redraw alone.

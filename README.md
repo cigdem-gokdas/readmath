@@ -1,20 +1,22 @@
 <picture>
-  <source media="(max-width: 600px)" srcset="art/hero-mobile.svg">
-  <img src="art/hero.svg" width="860" alt="readmath. A Claude skill that designs GitHub READMEs. Every picture is drawn with maths and code. For your profile and your projects. A crocus made of dots grows out of a README page.">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/hero-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="art/hero-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="art/hero-dark.svg">
+    <img src="art/hero-light.svg" width="860" alt="readmath. A Claude skill that designs GitHub READMEs. Every picture is drawn with maths and code. For your profile and your projects. A crocus made of dots grows out of a README page.">
 </picture>
 
 # readmath
 
 You give Claude your CV, your account or a project. It reads and runs what is there, asks you a few questions once, and writes a README with pictures made for you. No contribution graphs, no badge walls, no stat cards, no image generators.
 
-<img src="art/profile.svg" width="424" alt="A profile README: hero with a crocus, tech stack card and the path from computer engineering to mathematics"> <img src="art/sherlockai.svg" width="424" alt="The README of SherlockAI: a detective made of dots and a real screen of the game">
-<img src="art/photo2avatar.svg" width="424" alt="The README of photo2avatar: a talking face, the pipeline in pictures"> <img src="art/photo2object.svg" width="424" alt="The README of photo2object: a mug beside a ruler, and real results">
+<img src="examples/profile.jpg" width="424" alt="A profile README: a crocus, the tech stack in drawings and the path from computer engineering to mathematics"> <img src="examples/sherlockai.jpg" width="424" alt="The README of SherlockAI: a detective made of dots and a real screen of the game">
+<img src="examples/photo2avatar.jpg" width="424" alt="The README of photo2avatar: a talking face and the pipeline in pictures"> <img src="examples/photo2object.jpg" width="424" alt="The README of photo2object: a mug beside a ruler, and real results">
 
 *Four real READMEs in one person's style. Yours will look like you.*
 
 ## Install
 
-You need [Claude Code](https://claude.com/claude-code) and Python 3.9 or newer. There is nothing else to install. Screenshots also need Chrome, Edge or Chromium.
+You need [Claude Code](https://claude.com/claude-code) and Python 3.9 or newer. There is nothing else to install. Screenshots also need Chrome, Edge or Chromium. If yours is in an unusual place, set `READMATH_BROWSER` to its path.
 
 ```bash
 claude plugin marketplace add cigdem-gokdas/readmath
@@ -38,13 +40,15 @@ Nothing is published before you have seen it and said yes.
 2. You see three directions, each with its own colours, type and one signature form, and pick one.
 3. It is saved as `tools/readme_style.py` in your profile repo. Every later README uses that file, so your repos look related but not the same.
 
-The violet night on this page is [one such file](tools/readme_style.py). It belongs to the author; the skill draws a different one for you.
+The pastel drawings on this page come from [one such file](tools/readme_style.py). It belongs to the author; the skill draws a different one for you.
 
 ## How it works
 
 <picture>
-  <source media="(max-width: 600px)" srcset="art/flow-mobile.svg">
-  <img src="art/flow.svg" width="860" alt="How a README is made: your material is read and run and you are asked once, one style is chosen for all repos, pictures are drawn from formulas, everything is checked in light, dark and on phones, and published only after your yes">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/flow-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="art/flow-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="art/flow-dark.svg">
+    <img src="art/flow-light.svg" width="860" alt="How a README is made: your material is read and run and you are asked once, one style is chosen for all repos, pictures are drawn from formulas, everything is checked in light, dark and on phones, and published only after your yes">
 </picture>
 
 A picture starts as a formula: shapes are distances, colours are measured for contrast, and letters are outlines, so an SVG looks the same everywhere. A drawing that does not fit its sheet or cannot be read is reported before you see it.
@@ -58,8 +62,10 @@ A picture starts as a formula: shapes are distances, colours are measured for co
 ## What the rules come from
 
 <picture>
-  <source media="(max-width: 600px)" srcset="art/found-mobile.svg">
-  <img src="art/found.svg" width="860" alt="What 540 profile READMEs do: 75.7 % repeat what the page already shows, 68.5 % say who the person is, 56.1 % show their tools, 1.1 % read like a CV">
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="art/found-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="art/found-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="art/found-dark.svg">
+    <img src="art/found-light.svg" width="860" alt="What 540 profile READMEs do: 75.7 % repeat what the page already shows, 68.5 % say who the person is, 56.1 % show their tools, 1.1 % read like a CV">
 </picture>
 
 We read 540 profile READMEs and 560 project READMEs and wrote down what they contain. The profile and the project skill each carry a standard built on that, and each rule says whether it was measured, documented or is our judgement. A number shows what people do, not that it works.

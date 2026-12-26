@@ -102,3 +102,14 @@ Kinds: `step` (default), `main` (filled, use it once), `store`, `person`, `outsi
 ### frame
 
 The picture is stored inside all four SVG files, so keep it small: 1400px wide is enough. Pictures over `limit_kb` are refused. If you have light and dark screenshots, choose with `s.t.mode`. For a large or animated picture use a plain Markdown image.
+
+## Architecture: things instead of boxes
+
+```python
+from readmath.things import architecture
+draw = architecture({"app": ("phone", "App", "React Native", 0, 0), "api": ("cloud", "Worker", "Cloudflare", 1, 0), "db": ("data", "Data", "Firestore", 1, 1)},
+                    [("app", "api"), ("api", "db")])
+render(draw, "architecture", themes, (860, 330), label="...", mobile=(440, 280))
+```
+
+Each part is `(thing, name, note, column, row)`. Things: phone, browser, laptop, cloud, spark, data, photo, shield, gauge, card, chat, ear, sound, face, statue, scissors, brush, bones, cube, ruler, book, rules, gear, coin, medal, house, flower. `thing(s, kind, x, y, k)` draws one alone, for example beside a group of the tech stack. Give a sheet about 165 px of height per row. On phones columns become rows: about 135 px per column. Look at the picture: an arrow must not cross a thing or a word.

@@ -1,6 +1,6 @@
 {
   "name": "readmath",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Designs GitHub profile and project READMEs. Profiles from a CV, a portfolio or a few answers. Projects from their code and a real run. Every picture drawn with maths and code.",
   "author": { "name": "Çiğdem Gökdaş", "url": "https://github.com/cigdem-gokdas" },
   "homepage": "https://github.com/cigdem-gokdas/readmath",

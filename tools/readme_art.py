@@ -30,22 +30,12 @@ def page(t=1):
     return s
 
 
-FOUND = (("repeat what the page already shows", 75.7, SAFFRON[0]), ("say who the person is", 68.5, PETAL[1]), ("show their tools", 56.1, PETAL[1]), ("read like a CV", 1.1, PETAL[1]))
-
-
-def found(s):
-    night(s); s.text("What 540 profile READMEs do", 28, 46, 20, CREAM, "bold", on=NIGHT); y = 84; x0 = 28 if s.mobile else 330; full = s.w - x0 - 96
-    for name, v, c in FOUND:
-        s.text(name, 28, y - 8 if s.mobile else y + 13, 15, CREAM, on=NIGHT); w = max(full * v / 80, 8)
-        s.rect(x0, y, w, 16, c, 4 if w < 16 else 8); s.text(f"{v} %", x0 + w + 10, y + 13, 15, CREAM, "bold", on=NIGHT); y += 58 if s.mobile else 38
-
-
-save(hero("readmath", "A Claude skill that designs GitHub READMEs. Every picture is drawn with maths and code.", page, "for your profile and your projects", frames=5), "hero", (860, 300), (440, 530),
+FOUND = (("repeat what the page already shows", 75.7, SAFFRON), ("say who the person is", 68.5, TEAL), ("show their tools", 56.1, TEAL), ("read like a CV", 1.1, TEAL))
+save(hero("readmath", "A Claude skill that designs GitHub READMEs. Every picture is drawn with maths and code.", page, "for your profile and your projects", frames=5, inks=FLOWER), "hero", (860, 300), (440, 480),
      "readmath. A Claude skill that designs GitHub READMEs. Every picture is drawn with maths and code. For your profile and your projects. A crocus made of dots grows out of a README page.")
-for n, line, alt in (("profile", "A profile, made from a CV and answers.", "A profile README: hero with a crocus, tech stack card and the path from computer engineering to mathematics"), ("sherlockai", "A game, played and photographed.", "The README of SherlockAI: a detective made of dots and a real screen of the game"),
-                     ("photo2avatar", "A tool, shown step by step.", "The README of photo2avatar: a talking face, the pipeline in pictures"), ("photo2object", "The same hand, another subject.", "The README of photo2object: a mug beside a ruler, and real results")):
-    pic(f"examples/{n}.jpg", n, line, alt, .78, False)
-save(diagram({"in": ("Your material", "CV, account, repo", "person"), "look": ("Look and ask", "read, run, ask once"), "style": ("Your style", "one for all repos", "main"), "draw": ("Draw", "formulas to SVG"), "check": ("Check", "light, dark, phone"), "yes": ("Your yes", "then publish", "person")},
-             [("in", "look"), ("look", "style"), ("style", "draw"), ("draw", "check"), ("check", "yes")]), "flow", (860, 170), (440, 640),
+for n, alt in (("profile", "A profile README: a crocus, the tech stack in drawings and the path from computer engineering to mathematics"), ("sherlockai", "The README of SherlockAI: a detective made of dots and a real screen of the game"),
+               ("photo2avatar", "The README of photo2avatar: a talking face and the pipeline in pictures"), ("photo2object", "The README of photo2object: a mug beside a ruler, and real results")): pic(f"examples/{n}.jpg", n, alt, 424)
+save(architecture({"in": ("book", "Your material", "CV, account, repo", 0, 0), "look": ("chat", "Look and ask", "read, run, ask once", 1, 0), "style": ("brush", "Your style", "one for all repos", 2, 0), "draw": ("ruler", "Draw", "formulas to SVG", 3, 0), "check": ("shield", "Check", "light, dark, phone", 4, 0), "yes": ("face", "Your yes", "then publish", 5, 0)},
+                  [("in", "look"), ("look", "style"), ("style", "draw"), ("draw", "check"), ("check", "yes")]), "flow", (860, 150), (440, 800),
      "How a README is made: your material is read and run and you are asked once, one style is chosen for all repos, pictures are drawn from formulas, everything is checked in light, dark and on phones, and published only after your yes")
-save(found, "found", (860, 250), (440, 318), "What 540 profile READMEs do: " + ", ".join(f"{v} % {n}" for n, v, _ in FOUND))
+save(bars("What 540 profile READMEs do", "", FOUND, 80, lambda v: f"{v} %"), "found", (860, 230), (440, 290), "What 540 profile READMEs do: " + ", ".join(f"{v} % {n}" for n, v, _ in FOUND))

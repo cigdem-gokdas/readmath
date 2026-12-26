@@ -57,7 +57,7 @@ Typical set, use what earns its place:
 | Need | Form |
 |---|---|
 | What is it | real screen, real output, or the mechanism drawn |
-| How it works | flow diagram from the code, five to nine nodes, names as in the code |
+| How it is built | architecture drawing (`things.architecture`), or a flow diagram when order matters more than parts |
 | Is it good | chart of measured numbers with machine, version and date |
 | What can I set | Markdown table |
 | How do I start | code block, then the output that shows it worked |
@@ -69,12 +69,13 @@ This is the floor, from the scan of 560 project READMEs. The type and licence se
 | Part | Form |
 |---|---|
 | What it is and for whom | one sentence, next to the hero |
-| What it looks like | real screenshots from a real run, two to four, each with a line that says what is happening. Put them in the owner's frame and colours. A tool without a screen shows its real output |
+| What it looks like | real screenshots from a real run, two to four, each with a line that says what is happening. Show them plain: no frame and no coloured ground around them. A tool without a screen shows its real output |
 | What you can do with it | three to six lines, each checked in the code |
 | Requirements | table: versions, hardware, accounts, keys, what is optional |
 | Run it | numbered commands that you ran, then what the reader should see |
 | Tech stack | table: part, technology, what it does **here**. Read from the manifests, not from memory. No icon wall |
-| How it works | diagram from the code, five to nine nodes |
+| Architecture | a drawing from the code with `things.architecture`, five to nine parts, names as in the code |
+| The line on GitHub | the repo description, one sentence with what it does and its main technology. Offer to fill it when it is empty |
 | Settings | table: name, what it does, default |
 | Structure | short folder table, when there is more than one part |
 | Tests | the command, and the result you saw |
