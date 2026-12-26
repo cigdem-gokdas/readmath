@@ -62,7 +62,29 @@ Typical set, use what earns its place:
 | What can I set | Markdown table |
 | How do I start | code block, then the output that shows it worked |
 
-## 6. Write, check, hand over
+## 6. What every project README contains
+
+This is the floor, from the scan of 560 project READMEs. The type and licence sections of the requirements file add to it. Leave a row out only when the project truly has nothing for it, and tell the user.
+
+| Part | Form |
+|---|---|
+| What it is and for whom | one sentence, next to the hero |
+| What it looks like | real screenshots from a real run, two to four, each with a line that says what is happening. Put them in the owner's frame and colours. A tool without a screen shows its real output |
+| What you can do with it | three to six lines, each checked in the code |
+| Requirements | table: versions, hardware, accounts, keys, what is optional |
+| Run it | numbered commands that you ran, then what the reader should see |
+| Tech stack | table: part, technology, what it does **here**. Read from the manifests, not from memory. No icon wall |
+| How it works | diagram from the code, five to nine nodes |
+| Settings | table: name, what it does, default |
+| Structure | short folder table, when there is more than one part |
+| Tests | the command, and the result you saw |
+| Limits and state | honest, short |
+| Numbers | chart, only when there are measured ones |
+| Licence | name and link, or a clear "none yet" |
+
+Diagrams and charts use the same style as the hero. Commands, tables and settings stay Markdown text, so people can copy and search them.
+
+## 7. Write, check, hand over
 
 Order: what it is, the picture, start, use, how it works, settings, limits, licence. Move the start up for a tool, the pictures up for an app, the results up for a model.
 
