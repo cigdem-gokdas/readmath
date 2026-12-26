@@ -46,8 +46,8 @@ NEED = {
     "screenshot": (r"<img |!\[", "warn", "People decide by looking. Show the real thing."),
     "endpoints": (r"endpoint|\bGET /|\bPOST /|openapi|swagger|\broutes?\b|\bapi reference", "note", "An API reader needs the routes or a link to them."),
     "env": (r"environment|\benv\b|\.env|api[ _-]?key|token|config|ortam değiş|anahtar|(?-i:\b[A-Z][A-Z0-9]*_[A-Z0-9_]{2,}\b)", "note", "Say which keys and settings are needed."),
-    "data": (r"data(set)?\b|corpus|veri", "warn", "Say what data it comes from."), "evaluation": (r"evaluat|benchmark|accuracy|metric|results?|\bf1\b|score|sonuç", "warn", "A model without numbers cannot be judged."),
-    "limitations": (r"limitation|bias|known issues|out[- ]of[- ]scope|caveat|sınırlılık|kısıt", "note", "Say where it fails."),
+    "data": (r"data(set)?\b|corpus|veri", "warn", "Say what data it comes from."), "evaluation": (r"evaluat|benchmark|accuracy|metric|results?|\bf1\b|score|measured|sonuç|ölçüldü", "warn", "A model without numbers cannot be judged."),
+    "limitations": (r"limitation|^#+ .*\blimits?\b|cannot do|sınırlar|yapamadı|bias|known issues|out[- ]of[- ]scope|caveat|sınırlılık|kısıt", "note", "Say where it fails."),
     "format": (r"format|schema|fields?|columns?|structure", "warn", "Say what one record looks like."), "source": (r"source|collect|provenance|derived from|kaynak|toplan", "warn", "Say where the data came from and if it may be used."),
     "controls": (r"controls?|how to play|keys?\b|click|tap|arrow|nasıl oynanır|kontrol", "note", "Say how to play."),
     "prerequisites": (r"prerequisite|requirement|you (will )?need|gereksinim|önkoşul", "note", "Say what must exist first."),
@@ -469,7 +469,7 @@ class Checker:
                     self.add("warn", 1, "the profile does not say who you are or what you do", "Pictures without words say nothing to search and screen readers.", "Write one sentence, or give the hero image a full alt text.")
                 continue
             pat, level, why = NEED[n]
-            if not re.search(pat, self.text, re.I):
+            if not re.search(pat, self.text, re.I | re.M):
                 self.add(level, 1, f"missing: {n}", why, f"Add a short '{n}' section." if n not in ("screenshot", "code") else f"Add a {n if n == 'screenshot' else 'code example'}.")
 
     def external_links(self):
