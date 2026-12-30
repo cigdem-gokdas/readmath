@@ -76,7 +76,7 @@ A picture starts as a formula: shapes are distances, colours are measured for co
 
 We read 540 profile READMEs and 560 project READMEs and wrote down what they contain. The profile and the project skill each carry a standard built on that, and each rule says whether it was measured, documented or is our judgement. A number shows what people do, not that it works.
 
-[Profiles](research/profiles.md) · [Projects](research/projects.md) · [What GitHub allows](research/platform.md) · [Earlier tools](research/prior-art.md)
+[Profiles](research/profiles.md) · [Projects](research/projects.md) · [The dataset](https://github.com/cigdem-gokdas/readmath/releases/tag/dataset-1) · [What GitHub allows](research/platform.md) · [Earlier tools](research/prior-art.md)
 
 ## Without Claude Code
 
@@ -111,6 +111,8 @@ python3 -m unittest discover -s tests
 - The preview is close to GitHub's page, not identical.
 - Private repos and private contributions are not read.
 - A project that needs special hardware or accounts can only be shown as far as it runs on your machine. The skill says so instead of inventing a screen.
+
+**Want to help?** [CONTRIBUTING.md](CONTRIBUTING.md) lists what nobody has tried yet, and what is missing.
 
 ## License
 
