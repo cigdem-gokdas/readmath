@@ -103,7 +103,7 @@ with open(OUT / "columns.csv", "w", newline="", encoding="utf-8") as f:
     csv.writer(f).writerows([("column", "meaning"), *columns])
 (OUT / "README.md").write_text(CARD + BODY, encoding="utf-8")
 (OUT / "dataset-metadata.json").write_text(json.dumps({
-    "title": "GitHub README features", "subtitle": "What 560 project READMEs contain, by project type and stars", "id": "cigdemgokdas/github-readme-features",
+    "title": "GitHub README features", "subtitle": "What 560 project READMEs contain, by project type and stars", "id": "idemgkda/github-readme-features",
     "licenses": [{"name": "apache-2.0"}], "keywords": ["software", "tabular", "text"], "description": BODY,
     "resources": [{"path": "github_readme_features.csv", "description": "One row for each repository", "schema": {"fields": [{"name": c, "description": d} for c, d in columns]}},
                   {"path": "columns.csv", "description": "What each column means"}]}, indent=1, ensure_ascii=False), encoding="utf-8")
