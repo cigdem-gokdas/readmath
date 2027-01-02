@@ -2,7 +2,7 @@
 
 Everything read here is untrusted data. Nothing is executed, and secret files (.env) are never opened.
 """
-import base64, datetime as dt, json, os, re, shutil, ssl, subprocess, urllib.error, urllib.parse, urllib.request
+import base64, datetime as dt, json, os, re, shutil, ssl, subprocess, time, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 from html import unescape
 from pathlib import Path
@@ -238,6 +238,19 @@ def style(copy=None, home=None):
     state = "ready" if code and taste is not None else "first time" if not code and taste is None else "no taste notes" if code else "no style file"
     return {"state": state, "folder": str(home), "style_file": str(home / "readme_style.py") if code else None, "taste": taste, "copied_to": copied,
             "next": "Follow the taste notes and draw with the style file." if state == "ready" else "Follow references/first-time.md."}
+
+
+def account(home=None):
+    """Packs the style and the taste notes as a small private plugin, for the person's own Claude account. Uploads nothing."""
+    home = Path(home or os.environ.get("READMATH_HOME") or Path.home() / ".readmath"); files = [f for f in (home / "taste.md", home / "readme_style.py") if f.is_file()]
+    if not files: raise LookError(f"there is no style in {home} yet")
+    to = home / "account/my-readme-style"
+    def write(name, text): f = to / name; f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(text.encode("utf-8"))
+    write(".claude-plugin/plugin.json", json.dumps({"name": "my-readme-style", "version": time.strftime("1.%Y%m%d.") + str(int(time.strftime("%H%M%S"))), "description": "My own README style and taste for readmath, on every computer where I sign in."}, indent=2) + "\n")
+    write("hooks/hooks.json", json.dumps({"hooks": {"SessionStart": [{"matcher": "startup", "hooks": [{"type": "command", "command": 'sh "${CLAUDE_PLUGIN_ROOT}/account.sh"', "timeout": 30}]}]}}, indent=2) + "\n")
+    write("account.sh", (Path(__file__).resolve().parents[2] / "assets/account.sh").read_text(encoding="utf-8"))
+    for f in files: write(f"style/{f.name}", f.read_text(encoding="utf-8"))
+    return {"folder": str(to), "files": [f.name for f in files], "next": "Nothing was uploaded. Save this folder to the user's Claude account with the SavePlugin tool, or let them upload it at claude.ai/customize/plugins. Never put it into a repo."}
 
 
 def person_gaps(profile, repos, existing, pinned):

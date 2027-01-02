@@ -1,4 +1,4 @@
-import base64, json, sys, tempfile, unittest
+import base64, json, os, sys, tempfile, unittest
 from pathlib import Path
 from unittest import mock
 
@@ -79,6 +79,30 @@ class Style(unittest.TestCase):
         self.put("readme_style.py", "X = 2")
         with self.assertRaises(look.LookError): look.style(self.project, self.home)
         self.assertEqual(f.read_text(encoding="utf-8"), "X = 1")
+
+
+class Account(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory(); self.addCleanup(t.cleanup); self.top = Path(t.name); self.home = self.top / "one"; self.home.mkdir()
+
+    def test_nothing_to_pack(self):
+        with self.assertRaises(look.LookError): look.account(self.home)
+
+    def test_packs_only_the_style(self):
+        (self.home / "taste.md").write_text("- Never: çerçeve", encoding="utf-8"); (self.home / "private.txt").write_text("x", encoding="utf-8")
+        d = Path(look.account(self.home)["folder"])
+        self.assertEqual(sorted(f.relative_to(d).as_posix() for f in d.rglob("*") if f.is_file()), [".claude-plugin/plugin.json", "account.sh", "hooks/hooks.json", "style/taste.md"])
+        self.assertEqual((d / "style/taste.md").read_text(encoding="utf-8"), "- Never: çerçeve")
+
+    @unittest.skipIf(os.name == "nt", "needs sh")
+    def test_another_computer(self):
+        import subprocess
+        note = self.home / "taste.md"; note.write_text("pastel", encoding="utf-8"); d = Path(look.account(self.home)["folder"]); other = self.top / "two"
+        start = lambda: subprocess.run(["sh", str(d / "account.sh")], env={**os.environ, "HOME": str(self.top), "READMATH_HOME": str(other)}, capture_output=True, text=True, check=True).stdout
+        start(); there = other / "taste.md"; self.assertEqual(there.read_text(encoding="utf-8"), "pastel")
+        note.write_text("burgundy", encoding="utf-8"); look.account(self.home); start(); self.assertEqual(there.read_text(encoding="utf-8"), "burgundy")
+        there.write_text("blue", encoding="utf-8"); self.assertIn("is newer", start()); self.assertEqual(there.read_text(encoding="utf-8"), "blue")
+        note.write_text("green", encoding="utf-8"); look.account(self.home); self.assertIn("Nothing was overwritten", start()); self.assertEqual(there.read_text(encoding="utf-8"), "blue")
 
 
 class Person(unittest.TestCase):

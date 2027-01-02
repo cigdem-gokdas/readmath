@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Needs Python 3.9+ (standard library only), and the readmath skill next to this one. Screenshots need Chrome, Edge or Chromium. The GitHub CLI (gh) is recommended.
 metadata:
   author: cigdem-gokdas
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # A project README that has seen the project run

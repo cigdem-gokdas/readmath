@@ -48,6 +48,16 @@ Later READMEs start from those files and the notes grow with what you say, so no
 
 Your CV is only read, never copied into a repo. The pastel drawings on this page come from the author's own style file, which stays on their computer; yours will be different.
 
+### The same style on all your computers
+
+Your style stays on one computer unless you ask for more. To have it everywhere, say:
+
+> Save my README style to my Claude account.
+
+Claude packs your style and your notes as a small private plugin, about 10 KB, and saves it to your own Claude account after your yes. Claude Code then fetches it on every computer where you sign in with that account. It is not public and not in any repo.
+
+When you change your mind ("burgundy instead of pastels"), Claude changes the files and asks once whether to save them to your account again; your other computers get them the next time Claude Code starts. READMEs you already have stay as they are. On a computer that is not yours, delete `~/.readmath` when you leave.
+
 ## How it works
 
 <picture>

@@ -50,6 +50,8 @@ Two files in `~/.readmath` on their computer (`READMATH_HOME` names another fold
 
 Both are private. Never commit or push them, not even to the person's own profile repo. Taste only: no facts from the CV, no contact data. Tell them once where the files are, so they can read, change, delete or move them to another computer.
 
+**On all their computers.** The files stay on one computer until the person wants more. Mention it once after the first README, in one line. When they say yes, `run.py account` packs the two files as a small private plugin; save its folder with the `SavePlugin` tool, which asks them before anything is sent, or let them upload it at claude.ai/customize/plugins. Claude Code then brings it to every computer where they sign in with that account. When the taste changes later and they use this, pack and save again right away. On somebody else's computer a copy stays in `~/.readmath` after signing out: say so.
+
 Version 0.3.0 kept them in the public profile repo, as `tools/readme_style.py` and `tools/readme_taste.md`. When you find them there and `~/.readmath` is empty, offer to move them: copy first, compare, then remove them from the repo after a yes.
 
 When the user corrects the look later ("no frames", "less text"), fix the picture first. If it sounds like a rule for everything, add it to `taste.md` and say so in one line. Take out an older line that says the opposite.
