@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Needs Python 3.9+ (standard library only). Screenshots need Chrome, Edge or Chromium. The GitHub CLI (gh) is recommended.
 metadata:
   author: cigdem-gokdas
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # readmath
@@ -39,10 +39,10 @@ Exceptions: the user asks for it after you have told them it repeats the page, o
 
 ## Whose look is it?
 
-Before the first drawing: `python3 "SKILL/scripts/run.py" style LOGIN`, with the user's own GitHub name. It reads `tools/readme_style.py` and `tools/readme_taste.md` from their profile repo.
+Before the first drawing: `python3 "SKILL/scripts/run.py" style`. It reads `readme_style.py` and `taste.md` from `~/.readmath` on this computer. They are private: never commit or push them, and never copy the taste notes into a repo.
 
 - `ready`: that is their look for all READMEs. Use it and do not ask again.
-- Anything else: follow [references/first-time.md](references/first-time.md). It is a short introduction in the chat: what they have, what they like, what they cannot stand, then directions to choose from. The answers are saved for next time.
+- Anything else: follow [references/first-time.md](references/first-time.md). It is a short introduction in the chat: what they have, what they like, what they cannot stand, then directions to choose from. The answers are saved on this computer for next time. Whenever they later say how they like things, add it to `taste.md` in one short line, and say so.
 
 How to make one look for many repos: [references/identity.md](references/identity.md).
 
@@ -62,7 +62,7 @@ If the idea would fit any other developer after swapping the name, it is not an 
 
 ## Draw
 
-Write one script in the user's repo, `tools/readme_art.py`, that draws everything. It stays there, so they can change a word and redraw.
+Write one script in the user's repo, `tools/readme_art.py`, that draws everything. It stays there, so they can change a word and redraw. With a style of their own it begins with `sys.path.insert(0, str(Path.home() / ".readmath"))` and imports `readme_style` from there.
 
 ```python
 import os, sys

@@ -27,7 +27,7 @@ def tool(name, about, props, need): return {"name": name, "description": about, 
 TOOLS = [
     tool("guide", "How to design a GitHub README. Read topic 'start' first, then 'profile' or 'project', before writing or changing any README. 'from-cv' turns a CV into a profile.", {"topic": {"type": "string", "enum": list(TOPICS)}}, ["topic"]),
     tool("look_at_person", "Public GitHub facts about a user, design signals with evidence, and what still has to be asked.", {"login": text("GitHub user name")}, ["login"]),
-    tool("look_at_style", "The look and the taste notes the user saved in their own GitHub profile repo, or that this is their first time. Call it before designing anything.", {"login": text("the user's own GitHub name")}, ["login"]),
+    tool("look_at_style", "The look and the taste notes of the user, saved on this computer, or that this is their first time. Call it before designing anything.", {}, []),
     tool("look_at_project", "Type, commands, licence, environment variables and gaps of a project folder on this computer.", {"path": text("absolute path of the project")}, ["path"]),
     tool("check_readme", "Finds missing information, blocks that repeat the GitHub page, broken links, empty phrases and unsafe pictures.",
          {"path": text("absolute path of README.md"), "kind": {"type": "string", "enum": ["project", "profile"]}, "types": {"type": "array", "items": {"type": "string"}}, "login": text("profile only: the account, to find repeats of pinned repos")}, ["path", "kind"]),
@@ -38,7 +38,7 @@ TOOLS = [
 def call(name, a):
     if name == "guide": return TOPICS[a["topic"]].read_text(encoding="utf-8").replace("${CLAUDE_SKILL_DIR}", str(TOPICS[a["topic"]].parent)).replace('"SKILL/', f'"{SKILL}/')
     if name == "look_at_person": r = look.person(a["login"])
-    elif name == "look_at_style": r = look.style(a["login"])
+    elif name == "look_at_style": r = look.style()
     elif name == "look_at_project": r = look.project(a["path"])
     elif name == "check_readme":
         pins = [p["nameWithOwner"] for p in look.person(a["login"])["pinned"] or []] if a.get("login") else ()
@@ -54,7 +54,7 @@ def answer(m):
     way, p = m.get("method"), m.get("params") or {}
     if way == "initialize":
         return {"protocolVersion": p.get("protocolVersion", "2025-06-18"), "capabilities": {"tools": {}}, "serverInfo": {"name": "readmath", "version": __version__},
-                "instructions": "Before writing any GitHub README, call guide with topic 'start', and look_at_style with the user's own GitHub name."}
+                "instructions": "Before writing any GitHub README, call guide with topic 'start', and look_at_style."}
     if way == "ping": return {}
     if way == "tools/list": return {"tools": TOOLS}
     if way == "tools/call":

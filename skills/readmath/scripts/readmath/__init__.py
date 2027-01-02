@@ -2,5 +2,5 @@
 from .color import Theme, themes, contrast, mix
 from .svg import Sheet, render, picture
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 __all__ = ["Theme", "themes", "contrast", "mix", "Sheet", "render", "picture"]

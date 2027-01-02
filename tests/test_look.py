@@ -60,30 +60,25 @@ class FakeAPI:
 
 
 class Style(unittest.TestCase):
-    def api(self, **files):
-        class A:
-            def get(self, path, data=None):
-                for name, text in files.items():
-                    if path == f"repos/ada/ada/contents/tools/readme_{name}": return {"content": base64.b64encode(text.encode()).decode()}
-                raise look.Missing(path)
-        return A()
+    def setUp(self):
+        t = tempfile.TemporaryDirectory(); self.addCleanup(t.cleanup); self.home = Path(t.name) / "home"; self.home.mkdir(); self.project = Path(t.name) / "project"
+    def put(self, name, words): (self.home / name).write_text(words, encoding="utf-8")
 
     def test_states(self):
-        both = {"style.py": "X = 1", "taste.md": "- Never: çerçeve"}
-        self.assertEqual(look.style("ada", api=self.api())["state"], "first time")
-        self.assertEqual(look.style("ada", api=self.api(**{"style.py": "X = 1"}))["state"], "no taste notes")
-        self.assertEqual(look.style("ada", api=self.api(**{"taste.md": "a"}))["state"], "no style file")
-        r = look.style("@ada", api=self.api(**both)); self.assertEqual((r["state"], r["taste"]), ("ready", "- Never: çerçeve"))
+        state = lambda: look.style(home=self.home)["state"]
+        self.assertEqual(state(), "first time")
+        self.put("taste.md", "- Never: çerçeve"); self.assertEqual(state(), "no style file")
+        self.put("readme_style.py", "X = 1"); r = look.style(home=self.home); self.assertEqual((r["state"], r["taste"]), ("ready", "- Never: çerçeve"))
+        (self.home / "taste.md").unlink(); self.assertEqual(state(), "no taste notes")
+
+    def test_never_asks_github(self):
+        with mock.patch.object(look, "GitHub", side_effect=AssertionError("network")): look.style(home=self.home)
 
     def test_copy_does_not_replace_another_file(self):
-        with tempfile.TemporaryDirectory() as d:
-            look.style("ada", d, self.api(**{"style.py": "X = 1"})); f = Path(d) / "tools/readme_style.py"; self.assertEqual(f.read_text(encoding="utf-8"), "X = 1")
-            with self.assertRaises(look.LookError): look.style("ada", d, self.api(**{"style.py": "X = 2"}))
-            self.assertEqual(f.read_text(encoding="utf-8"), "X = 1")
-
-    def test_a_failure_is_not_a_first_time(self):
-        api = self.api(); api.get = mock.Mock(side_effect=look.RateLimited("GitHub rate limit reached."))
-        with self.assertRaises(look.RateLimited): look.style("ada", api=api)
+        self.put("readme_style.py", "X = 1"); look.style(self.project, self.home); f = self.project / "tools/readme_style.py"; self.assertEqual(f.read_text(encoding="utf-8"), "X = 1")
+        self.put("readme_style.py", "X = 2")
+        with self.assertRaises(look.LookError): look.style(self.project, self.home)
+        self.assertEqual(f.read_text(encoding="utf-8"), "X = 1")
 
 
 class Person(unittest.TestCase):

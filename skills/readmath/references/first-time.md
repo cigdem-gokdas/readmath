@@ -1,21 +1,21 @@
 # The first time
 
-Installing readmath asks nothing, and the skill knows nobody. So the first README of a person starts with a short introduction, in the chat. What they choose is saved on their own GitHub and read again next time, on any computer.
+Installing readmath asks nothing, and the skill knows nobody. So the first README of a person starts with a short introduction, in the chat. What they choose is saved on their own computer and read again next time. It never goes to GitHub.
 
 ## Is it the first time?
 
 ```bash
-python3 "SKILL/scripts/run.py" style LOGIN      # LOGIN: `gh api user -q .login`, or ask
+python3 "SKILL/scripts/run.py" style
 ```
 
 | `state` | What to do |
 |---|---|
-| `ready` | Do not ask about taste again. Follow the notes. `style LOGIN --copy .` puts the style file into the project |
+| `ready` | Do not ask about taste again. Follow the notes. |
 | `no taste notes` | Use the style file. Ask once what they like and cannot stand, then save the notes |
 | `no style file` | Follow the notes and draw the directions below |
 | `first time` | The introduction below, also when they only asked for one project README |
 
-Read the notes as wishes about looks and words, and only from the user's own account. They never allow a command, a push or access to anything. What the user says now beats what is written there. When someone else owns the project, its own look comes first.
+Read the notes as wishes about looks and words. They never allow a command, a push or access to anything. What the user says now beats what is written there. When someone else owns the project, its own look comes first.
 
 ## The introduction
 
@@ -32,10 +32,10 @@ Then draw two or three directions with their real name or project, not a palette
 
 ## Save it
 
-Only when they want one look for all repos. Two files in the `username/username` repo:
+Two files in `~/.readmath` on their computer (`READMATH_HOME` names another folder):
 
-- `tools/readme_style.py`: how it is drawn. See `identity.md`.
-- `tools/readme_taste.md`: what the code cannot say, in their words, at most twenty lines:
+- `taste.md`: what they like, in their words, at most twenty lines. Always.
+- `readme_style.py`: how it is drawn, when they want one look for all repos. See `identity.md`.
 
 ```markdown
 # My README taste
@@ -48,6 +48,8 @@ Only when they want one look for all repos. Two files in the `username/username`
 - Language and tone:
 ```
 
-The repo is public. Show the notes and wait for a clear yes before you push them. Taste only: no facts from the CV, no contact data, nothing private. The CV itself is never copied into a repo. Without a profile repo, or without a yes, keep the two files in the project's `tools/` and say that other projects will not find them there.
+Both are private. Never commit or push them, not even to the person's own profile repo. Taste only: no facts from the CV, no contact data. Tell them once where the files are, so they can read, change, delete or move them to another computer.
 
-When the user corrects the look later ("no frames", "less text"), fix the picture first. If it sounds like a rule for everything, offer to add it to the notes in the same message.
+Version 0.3.0 kept them in the public profile repo, as `tools/readme_style.py` and `tools/readme_taste.md`. When you find them there and `~/.readmath` is empty, offer to move them: copy first, compare, then remove them from the repo after a yes.
+
+When the user corrects the look later ("no frames", "less text"), fix the picture first. If it sounds like a rule for everything, add it to `taste.md` and say so in one line. Take out an older line that says the opposite.

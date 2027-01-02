@@ -34,7 +34,7 @@ A project with its own brand or interface keeps its colours in its screens.
 
 ## Keep it
 
-Save `tools/readme_style.py` in the `username/username` repo:
+Save it as `~/.readmath/readme_style.py` on their computer, not in a repo:
 
 ```python
 """The look of all my READMEs."""
@@ -45,6 +45,6 @@ def hero(s, title, line, subject): ...         # the shared layout, subject(s, b
 def bars(title, rows, ...): ...                # charts in the same hand
 ```
 
-Each project gets a copy next to its own `tools/readme_art.py`, so it can redraw alone.
+A project's `tools/readme_art.py` imports it from there. Only the finished pictures go to GitHub. One exception: pictures that GitHub redraws by itself (`assets/refresh.yml`) need the style file in that repo. Say so, and run `style --copy .` only after a yes.
 
-Before you draw for any repo, look for this file in the user's profile repo (`run.py style LOGIN`) and use it. What the code cannot say goes into `readme_taste.md`: see `first-time.md`. Do not invent a second style. If it does not fit a project, extend the file and tell the user.
+Before you draw for any repo, look for this file (`run.py style`) and use it. What the code cannot say goes into `taste.md` beside it: see `first-time.md`. Do not invent a second style. If it does not fit a project, extend the file and tell the user.

@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Needs Python 3.9+ (standard library only), and the readmath skill next to this one. Screenshots need Chrome, Edge or Chromium. The GitHub CLI (gh) is recommended.
 metadata:
   author: cigdem-gokdas
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # A project README that has seen the project run
@@ -46,11 +46,11 @@ If it cannot run here, say what is missing. Then use what is real: existing scre
 
 ## 4. Ask once
 
-At most four questions, only what the code cannot answer: who it is for, its state, the licence if there is none (explain the choices, never choose), and, when `run.py style LOGIN` finds no saved look of the owner, the introduction from the readmath skill's `references/first-time.md`. With "just do it", decide and say what you assumed. Do not claim a state you cannot see: write "experimental" only if the code or the user says so.
+At most four questions, only what the code cannot answer: who it is for, its state, the licence if there is none (explain the choices, never choose), and, when `run.py style` finds no saved look of the owner, the introduction from the readmath skill's `references/first-time.md`. With "just do it", decide and say what you assumed. Do not claim a state you cannot see: write "experimental" only if the code or the user says so.
 
 ## 5. Find the picture
 
-If the owner has a style for all their repos (`run.py style LOGIN --copy .` fetches it), draw in that style and follow their taste notes. See `identity.md` in the readmath skill. The subject of the pictures is what the project does. A project with its own interface or logo already has a visual language: take the colours from its code and let the real screen be the hero. A project without a face gets one from its mechanism: the route of a request, the shape of its data, the curve of its results. See "From facts to an idea" in `design.md`.
+If the owner has a style for all their repos (`run.py style` shows it), draw in that style and follow their taste notes. See `identity.md` in the readmath skill. The subject of the pictures is what the project does. A project with its own interface or logo already has a visual language: take the colours from its code and let the real screen be the hero. A project without a face gets one from its mechanism: the route of a request, the shape of its data, the curve of its results. See "From facts to an idea" in `design.md`.
 
 Typical set, use what earns its place:
 

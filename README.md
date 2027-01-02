@@ -40,9 +40,9 @@ Installing asks nothing. Just say what you want; the first README starts with a 
 
 1. Claude asks once what you have (a CV, a site, a few lines), what you like and what you cannot stand.
 2. You see two or three directions, drawn with your own name or project, and pick one.
-3. If you want one look for all your repos, and after your yes, it is saved in your profile repo: `tools/readme_style.py` holds the drawing style, `tools/readme_taste.md` your wishes in words.
+3. Your choices are saved on your computer, in `~/.readmath`: `taste.md` holds your wishes in words, `readme_style.py` the drawing style if you want one look for all your repos. They never go to GitHub.
 
-Later READMEs start from those two files, on any computer, so nobody asks you again. You can also say it all at once:
+Later READMEs start from those files and the notes grow with what you say, so nobody asks you again. You can also say it all at once:
 
 > Make my profile README from cv.pdf. I like pastel colours and flowers. No frames, short texts.
 
