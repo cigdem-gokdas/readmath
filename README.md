@@ -46,7 +46,7 @@ Later READMEs start from those files and the notes grow with what you say, so no
 
 > Make my profile README from cv.pdf. I like pastel colours and flowers. No frames, short texts.
 
-Your CV is only read, never copied into a repo. The pastel drawings on this page come from [the author's style file](tools/readme_style.py); yours will be different.
+Your CV is only read, never copied into a repo. The pastel drawings on this page come from the author's own style file, which stays on their computer; yours will be different.
 
 ## How it works
 

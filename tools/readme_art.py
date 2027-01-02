@@ -4,6 +4,8 @@ import os
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT); os.environ.setdefault("READMATH", str(ROOT / "skills/readmath/scripts"))
+import sys; from pathlib import Path
+sys.path.insert(0, str(Path.home() / ".readmath"))      # the drawing style stays on the author's computer, see github.com/cigdem-gokdas/readmath
 from readme_style import *
 from readmath.maths import Scene, bezier, box, ellipse, leaf, segment
 
